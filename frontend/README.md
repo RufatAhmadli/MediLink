@@ -1,16 +1,16 @@
-# HealthTrail — frontend prototype
+# HealthTrail — frontend
 
 **Your medical history, wherever you go.**
 
 HealthTrail connects private clinics and labs in Azerbaijan. Patients book doctor visits and lab tests, and their verified results and doctor summaries follow them from one provider to the next — shared only with the patient's permission.
 
-This repository is a clickable **frontend prototype** for a university pitch. There is no backend: all data comes from a local mock layer and login is simulated.
+The React app for patients, doctors and lab staff. It still runs on a local mock data layer (`src/services/`), which is being replaced step by step by calls to the [backend](../backend/README.md).
 
 > **All data is fictional.** Every patient, doctor, clinic, lab and result in this app is invented. No real patient data is used.
 
 ## Run it
 
-Requires Node.js 20+.
+Requires Node.js 20+. Run from this `frontend/` folder.
 
 ```bash
 npm install
@@ -75,7 +75,7 @@ src/
   pages/            public/, patient/, doctor/, lab/
 ```
 
-The services return Promises with simulated latency, so a Spring Boot backend (JWT, PostgreSQL, FHIR) can replace `src/services/` without touching components.
+The services return Promises with simulated latency, so the Spring Boot backend can replace `src/services/` without touching components. In development, Vite forwards `/api` and `/fhir` to the gateway on port 8080.
 
 ## Tech
 
@@ -83,8 +83,10 @@ React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Zustand, Recharts, qrc
 
 ## Deploy
 
-Deploys to Vercel as a static site with no environment variables. `vercel.json` rewrites every route to `index.html` so deep links work on refresh.
+Deploys to Vercel as a static site, with the Vercel project's **Root Directory** set to `frontend`. `vercel.json` rewrites every route to `index.html` so deep links work on refresh.
 
-## Not in this prototype
+`Dockerfile` builds the same app into an nginx image for running the whole system with Docker Compose.
 
-Patient-uploaded results, AI features, payments, chat, telemedicine, medication reminders, real authentication and any real API calls.
+## Not built yet
+
+Patient-uploaded results, AI features, payments, chat, telemedicine, medication reminders.
