@@ -34,6 +34,12 @@ Project → Settings → Build and Deployment → **Root Directory**: `frontend`
    DB_PASSWORD=<the password you chose for identity>
    ```
 
+   lab, records, consent and booking also need identity's address, to check access tokens:
+
+   ```
+   IDENTITY_URL=http://identity-service.railway.internal:8080
+   ```
+
    identity-service also needs:
 
    ```

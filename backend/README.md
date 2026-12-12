@@ -48,9 +48,21 @@ Every service reads its settings from environment variables, with local defaults
 | `PORT` | all | HTTP port |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | services | The service's own database |
 | `IDENTITY_URL`, `LAB_URL`, `RECORDS_URL`, `CONSENT_URL`, `BOOKING_URL` | gateway | Where each service is reachable |
+| `IDENTITY_URL` | lab, records, consent, booking | Where to fetch the public key that checks access tokens |
 | `JWT_PRIVATE_KEY` | identity | Key that signs access tokens; generated per start when empty (local only) |
 | `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
 | `LIQUIBASE_CONTEXTS` | identity | `demo` (default) loads demo data, `prod` skips it |
+
+## Security in the services
+
+identity-service issues access tokens. Every other service checks them itself, through shared-lib
+(`ServiceSecurityAutoConfiguration`), so a service needs no security code of its own:
+
+- Every request needs `Authorization: Bearer <access token>`, except `/internal/**`, `/v3/api-docs/**` and health checks.
+- The token is verified with identity's public key from `<IDENTITY_URL>/.well-known/jwks.json`.
+- Restrict by role with `@PreAuthorize("hasRole('LAB_STAFF')")` (also `PATIENT`, `DOCTOR`).
+- Get the caller by adding a `CurrentUser user` parameter: account id, role, person id and organization.
+- In tests, `@Import(TestTokens.class)` from shared-lib's test fixtures creates tokens without identity running.
 
 ## Demo accounts
 
