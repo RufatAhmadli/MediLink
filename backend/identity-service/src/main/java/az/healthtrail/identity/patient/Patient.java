@@ -1,15 +1,26 @@
 package az.healthtrail.identity.patient;
 
 import az.healthtrail.identity.common.Sex;
+import az.healthtrail.identity.account.UserAccount;
 import az.healthtrail.shared.domain.BaseEntity;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
-import java.util.Locale;
-import java.util.Objects;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 /**
  * A patient (FHIR Patient). Only who they are lives here; their medical data lives in records-service
@@ -17,76 +28,51 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "patients")
+@Getter
+@Setter
+@SuperBuilder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Patient extends BaseEntity {
 
-    @Column(nullable = false, length = 200)
+    @NotBlank
+    @Size(max = 200)
     private String name;
 
-    @Column(name = "birth_date", nullable = false)
+    @NotNull
+    @Past
     private LocalDate birthDate;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 8)
     private Sex sex;
 
     /** Patients sign up with their phone number, so it is unique. */
-    @Column(nullable = false, unique = true, length = 40)
+    @NotBlank
+    @Size(max = 40)
     private String phone;
 
-    @Column(unique = true, length = 254)
+    @Email
+    @Size(max = 254)
     private String email;
 
-    /** HealthTrail patient number shown on the patient's card, e.g. MDL-1043-7720. */
-    @Column(nullable = false, unique = true, length = 20)
+    /** HealthTrail patient number shown on the patient's card. */
+    @NotBlank
+    @Setter(AccessLevel.NONE)
+    @Pattern(regexp = "MDL-\\d{4}-\\d{4}")
     private String identifier;
 
-    @Column(nullable = false, length = 80)
+    @NotBlank
+    @Size(max = 80)
     private String area;
 
-    protected Patient() {
-        // for JPA
+    @PrePersist
+    @PreUpdate
+    void normalizeEmail() {
+        email = email == null || email.isBlank() ? null : UserAccount.normalizeEmail(email);
     }
 
-    public Patient(String id, String name, LocalDate birthDate, Sex sex, String phone, String email,
-                   String identifier, String area) {
-        super(id);
-        this.name = Objects.requireNonNull(name, "name");
-        this.birthDate = Objects.requireNonNull(birthDate, "birthDate");
-        if (birthDate.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("birthDate is in the future");
-        }
-        this.sex = Objects.requireNonNull(sex, "sex");
-        this.phone = Objects.requireNonNull(phone, "phone");
-        this.email = email == null || email.isBlank() ? null : email.trim().toLowerCase(Locale.ROOT);
-        this.identifier = Objects.requireNonNull(identifier, "identifier");
-        this.area = Objects.requireNonNull(area, "area");
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public LocalDate getBirthDate() {
-        return birthDate;
-    }
-
-    public Sex getSex() {
-        return sex;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getIdentifier() {
-        return identifier;
-    }
-
-    public String getArea() {
-        return area;
+    @Override
+    protected String idPrefix() {
+        return "pt";
     }
 }

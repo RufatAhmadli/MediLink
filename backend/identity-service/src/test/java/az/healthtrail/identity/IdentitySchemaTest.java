@@ -23,6 +23,7 @@ import az.healthtrail.identity.practitioner.PractitionerRepository;
 import az.healthtrail.shared.test.PostgresTestcontainer;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceException;
+import jakarta.validation.ConstraintViolationException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -54,23 +55,36 @@ class IdentitySchemaTest {
     @Autowired JdbcTemplate jdbc;
 
     private Organization clinic() {
-        return organizations.save(new Organization("org-bcc", OrganizationType.CLINIC, "Baku Cardio Clinic",
-                "Baku Cardio", "Nasimi", "41 Samad Vurgun St, Nasimi", "+994 12 555 01 10"));
+        return organizations.save(Organization.builder()
+                .id("org-bcc").type(OrganizationType.CLINIC)
+                .name("Baku Cardio Clinic").shortName("Baku Cardio").area("Nasimi")
+                .address("41 Samad Vurgun St, Nasimi").phone("+994 12 555 01 10")
+                .build());
     }
 
     private Organization lab() {
-        return organizations.save(new Organization("lab-nur", OrganizationType.LAB, "Nur Lab", "Nur",
-                "Yasamal", "5 Hasan Bey Zardabi Ave", "+994 12 555 05 50"));
+        return organizations.save(Organization.builder()
+                .id("lab-nur").type(OrganizationType.LAB)
+                .name("Nur Lab").shortName("Nur").area("Yasamal")
+                .address("5 Hasan Bey Zardabi Ave").phone("+994 12 555 05 50")
+                .build());
     }
 
     private Practitioner doctor(Organization clinic) {
-        return practitioners.save(new Practitioner("pr-hasanova", clinic, "Dr. Leyla Hasanova", Sex.FEMALE,
-                "Cardiologist", List.of("Azerbaijani", "Russian", "English"), "Hypertension.", 14));
+        return practitioners.save(Practitioner.builder()
+                .id("pr-hasanova").organization(clinic)
+                .name("Dr. Leyla Hasanova").sex(Sex.FEMALE).specialty("Cardiologist")
+                .languages(List.of("Azerbaijani", "Russian", "English"))
+                .bio("Hypertension.").yearsExperience(14)
+                .build());
     }
 
     private Patient patient() {
-        return patients.save(new Patient("pt-elshad", "Elshad Mammadov", LocalDate.of(1968, 3, 14), Sex.MALE,
-                "+994 50 412 37 81", "Elshad@HealthTrail.demo", "MDL-1043-7720", "Narimanov"));
+        return patients.save(Patient.builder()
+                .id("pt-elshad").name("Elshad Mammadov").birthDate(LocalDate.of(1968, 3, 14)).sex(Sex.MALE)
+                .phone("+994 50 412 37 81").email("Elshad@HealthTrail.demo")
+                .identifier("MDL-1043-7720").area("Narimanov")
+                .build());
     }
 
     private void flushAndClear() {
@@ -120,6 +134,37 @@ class IdentitySchemaTest {
                 values ('u-bad', 'bad@healthtrail.demo', ?, 'PATIENT', 'Bad', ?, ?, now(), now())
                 """, HASH, elshad.getId(), nur.getId()))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void validationRejectsADoctorAtALab() {
+        Organization nur = lab();
+        practitioners.save(Practitioner.builder()
+                .organization(nur).name("Dr. Wrong Place").sex(Sex.MALE).specialty("Cardiologist")
+                .yearsExperience(3).build());
+
+        assertThatThrownBy(em::flush)
+                .isInstanceOf(ConstraintViolationException.class)
+                .hasMessageContaining("a doctor must belong to a clinic");
+    }
+
+    @Test
+    void validationRejectsABadPatientNumber() {
+        patients.save(Patient.builder()
+                .name("Aysel Karimova").birthDate(LocalDate.of(1997, 5, 2)).sex(Sex.FEMALE)
+                .phone("+994 55 100 20 30").identifier("12345").area("Sabail").build());
+
+        assertThatThrownBy(em::flush).isInstanceOf(ConstraintViolationException.class);
+    }
+
+    @Test
+    void generatedIdsUseTheEntityPrefix() {
+        Patient saved = patients.save(Patient.builder()
+                .name("Aysel Karimova").birthDate(LocalDate.of(1997, 5, 2)).sex(Sex.FEMALE)
+                .phone("+994 55 100 20 30").identifier("MDL-2001-3002").area("Sabail").build());
+        em.flush();
+
+        assertThat(saved.getId()).matches("pt-[a-z2-9]{10}");
     }
 
     @Test

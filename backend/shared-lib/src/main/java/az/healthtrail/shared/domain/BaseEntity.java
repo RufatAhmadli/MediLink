@@ -6,92 +6,63 @@ import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Transient;
 import java.time.Instant;
-import java.util.Objects;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.domain.Persistable;
 
 /**
- * Base for every entity: a readable string id such as {@code pt-elshad} (the same ids the frontend uses),
- * plus creation and update times.
- *
- * <p>Ids are assigned by the application, not the database, so {@link Persistable#isNew()} is tracked here.
- * Otherwise Spring Data would run an extra SELECT before every insert to find out whether the row exists.
+ * Base for every entity: a readable string id such as {@code pt-elshad}, plus creation and update times.
+ * If no id is given, one is generated from {@link #idPrefix()} when the entity is first saved.
  */
+@Getter
+@SuperBuilder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @MappedSuperclass
 public abstract class BaseEntity implements Persistable<String> {
 
     @Id
-    @Column(length = 40, nullable = false, updatable = false)
+    @EqualsAndHashCode.Include
+    @Column(updatable = false)
     private String id;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @CreationTimestamp
+    @Column(updatable = false)
     private Instant createdAt;
 
-    @Column(name = "updated_at", nullable = false)
+    @UpdateTimestamp
     private Instant updatedAt;
 
+    /** Ids are assigned by the application, so Spring Data can't tell new from existing; this flag does. */
     @Transient
-    private boolean isNew = true;
+    @Getter(AccessLevel.NONE)
+    private boolean persisted;
 
-    protected BaseEntity() {
-        // for JPA
-    }
-
-    protected BaseEntity(String id) {
-        this.id = Objects.requireNonNull(id, "id");
-    }
-
-    @Override
-    public String getId() {
-        return id;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
+    /** Prefix for generated ids, e.g. {@code "pt"} for patients. */
+    protected abstract String idPrefix();
 
     @Override
     public boolean isNew() {
-        return isNew;
+        return !persisted;
     }
 
     @PrePersist
-    void onCreate() {
-        Instant now = Instant.now();
-        createdAt = now;
-        updatedAt = now;
-    }
-
-    @PreUpdate
-    void onUpdate() {
-        updatedAt = Instant.now();
+    void assignIdIfMissing() {
+        if (id == null) {
+            id = Ids.newId(idPrefix());
+        }
     }
 
     @PostLoad
     @PostPersist
-    void markNotNew() {
-        isNew = false;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        return id != null && id.equals(((BaseEntity) o).id);
-    }
-
-    @Override
-    public int hashCode() {
-        return getClass().hashCode();
+    void markPersisted() {
+        persisted = true;
     }
 }

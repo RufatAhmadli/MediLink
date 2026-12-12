@@ -8,6 +8,7 @@ plugins {
 dependencies {
     compileOnly("jakarta.persistence:jakarta.persistence-api")
     compileOnly("org.springframework.data:spring-data-commons")
+    compileOnly("org.hibernate.orm:hibernate-core")
 
     // Test helpers every service reuses (a throwaway PostgreSQL in Docker).
     testFixturesApi("org.springframework.boot:spring-boot-testcontainers")
