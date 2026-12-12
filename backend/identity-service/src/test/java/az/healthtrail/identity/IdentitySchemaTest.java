@@ -36,7 +36,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Runs the real Flyway migration on a real PostgreSQL and checks the entities and constraints against it. */
+/** Runs the real Liquibase changelog on a real PostgreSQL and checks the entities and constraints against it. */
 @SpringBootTest
 @Import(PostgresTestcontainer.class)
 @Transactional

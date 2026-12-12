@@ -29,7 +29,7 @@ docker compose up -d postgres          # from the repository root
 ./gradlew :identity-service:bootRun    # from backend/
 ```
 
-Each service creates its tables on startup with Flyway (`src/main/resources/db/migration`).
+Each service creates and updates its tables on startup with Liquibase. The changelog lives in `src/main/resources/db/changelog/`: `db.changelog-master.yaml` lists the change files in order.
 
 ## Container images
 

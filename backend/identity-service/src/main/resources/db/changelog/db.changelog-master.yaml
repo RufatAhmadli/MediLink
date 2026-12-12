@@ -1,0 +1,6 @@
+# Liquibase changelog: include each change file in order. Never edit a change file that has already run;
+# add a new one instead.
+databaseChangeLog:
+  - include:
+      file: changesets/001-identity-schema.yaml
+      relativeToChangelogFile: true
