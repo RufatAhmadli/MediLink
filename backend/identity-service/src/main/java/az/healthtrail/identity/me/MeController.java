@@ -1,8 +1,7 @@
 package az.healthtrail.identity.me;
 
+import az.healthtrail.shared.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,7 +15,7 @@ public class MeController {
     private final MeService me;
 
     @GetMapping
-    public MeDto me(@AuthenticationPrincipal Jwt token) {
-        return me.me(token.getSubject());
+    public MeDto me(CurrentUser user) {
+        return me.me(user.accountId());
     }
 }

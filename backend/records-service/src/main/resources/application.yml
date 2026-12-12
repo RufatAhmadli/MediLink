@@ -13,6 +13,10 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+healthtrail:
+  security:
+    identity-url: ${IDENTITY_URL:http://localhost:8081}   # access tokens are checked with identity's public key
+
 server:
   port: ${PORT:8083}
   shutdown: graceful

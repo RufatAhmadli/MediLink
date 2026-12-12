@@ -37,22 +37,22 @@ services:
   lab-service:
     <<: *service
     build: { context: ./backend, args: { SERVICE: lab-service } }
-    environment: { DB_URL: "jdbc:postgresql://postgres:5432/lab", PORT: "8080" }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/lab", PORT: "8080", IDENTITY_URL: "http://identity-service:8080" }
 
   records-service:
     <<: *service
     build: { context: ./backend, args: { SERVICE: records-service } }
-    environment: { DB_URL: "jdbc:postgresql://postgres:5432/records", PORT: "8080" }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/records", PORT: "8080", IDENTITY_URL: "http://identity-service:8080" }
 
   consent-service:
     <<: *service
     build: { context: ./backend, args: { SERVICE: consent-service } }
-    environment: { DB_URL: "jdbc:postgresql://postgres:5432/consent", PORT: "8080" }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/consent", PORT: "8080", IDENTITY_URL: "http://identity-service:8080" }
 
   booking-service:
     <<: *service
     build: { context: ./backend, args: { SERVICE: booking-service } }
-    environment: { DB_URL: "jdbc:postgresql://postgres:5432/booking", PORT: "8080" }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/booking", PORT: "8080", IDENTITY_URL: "http://identity-service:8080" }
 
   gateway:
     build: { context: ./backend, args: { SERVICE: gateway } }
