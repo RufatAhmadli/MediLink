@@ -17,6 +17,14 @@ spring:
     problemdetails:
       enabled: true   # errors are returned as standard ProblemDetail JSON (RFC 9457)
 
+healthtrail:
+  auth:
+    issuer: healthtrail-identity
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+    private-key: ${JWT_PRIVATE_KEY:}            # empty: a temporary key is generated (local only)
+    demo-login: ${DEMO_LOGIN_ENABLED:true}      # one-click login into .demo accounts; false with real data
+
 server:
   port: ${PORT:8081}
   shutdown: graceful
