@@ -22,7 +22,7 @@ import org.springframework.security.web.SecurityFilterChain;
 /**
  * Stateless security: no sessions or cookies. Requests carry {@code Authorization: Bearer <access token>}.
  * <ul>
- *   <li>Public: login, sign up, refresh, the directory, the signing key and health checks.</li>
+ *   <li>Public: login, sign up, refresh, the directory, the signing key, API docs and health checks.</li>
  *   <li>{@code /internal/**}: called by other services over the private network. The gateway never routes it.</li>
  *   <li>Everything else needs a valid access token.</li>
  * </ul>
@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/api/directory/**", "/.well-known/jwks.json",
-                                "/internal/**", "/actuator/health/**", "/error").permitAll()
+                                "/internal/**", "/v3/api-docs/**", "/actuator/health/**", "/error").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(rs -> rs.jwt(jwt -> jwt.jwtAuthenticationConverter(roleFromClaim())))
                 .build();

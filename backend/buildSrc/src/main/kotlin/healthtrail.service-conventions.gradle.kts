@@ -11,6 +11,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
+    // OpenAPI description at /v3/api-docs; the gateway shows all services in one Swagger UI.
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:${Versions.SPRINGDOC}")
     runtimeOnly("org.postgresql:postgresql")
 
     testImplementation(testFixtures(project(":shared-lib")))
