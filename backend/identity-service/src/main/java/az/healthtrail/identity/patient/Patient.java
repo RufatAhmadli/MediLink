@@ -1,14 +1,19 @@
 package az.healthtrail.identity.patient;
 
-import az.healthtrail.identity.common.Sex;
+import az.healthtrail.identity.account.Role;
 import az.healthtrail.identity.account.UserAccount;
+import az.healthtrail.identity.common.Sex;
 import az.healthtrail.shared.domain.BaseEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -65,10 +70,21 @@ public class Patient extends BaseEntity {
     @Size(max = 80)
     private String area;
 
-    @PrePersist
+    /** Patients always have a login: they create their own profile when they sign up. */
+    @NotNull
+    @Setter(AccessLevel.NONE)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(unique = true, updatable = false)
+    private UserAccount userAccount;
+
     @PreUpdate
     void normalizeEmail() {
         email = email == null || email.isBlank() ? null : UserAccount.normalizeEmail(email);
+    }
+
+    @AssertTrue(message = "a patient needs a PATIENT account")
+    boolean isAccountRoleValid() {
+        return userAccount == null || userAccount.getRole() == Role.PATIENT;
     }
 
     @Override

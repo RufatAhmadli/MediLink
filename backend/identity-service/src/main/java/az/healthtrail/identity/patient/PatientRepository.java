@@ -7,6 +7,8 @@ public interface PatientRepository extends JpaRepository<Patient, String> {
 
     Optional<Patient> findByPhone(String phone);
 
+    Optional<Patient> findByUserAccountId(String userAccountId);
+
     Optional<Patient> findByIdentifier(String identifier);
 
     boolean existsByIdentifier(String identifier);

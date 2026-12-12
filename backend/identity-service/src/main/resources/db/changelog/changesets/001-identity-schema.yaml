@@ -1,4 +1,5 @@
-# identity-service schema: clinics and labs, their subscriptions, doctors, patients, logins.
+# identity-service schema: clinics and labs, their subscriptions, logins, and the people behind them
+# (patients, doctors, lab staff).
 # Ids are readable strings assigned by the application (e.g. 'org-bcc', 'pt-elshad').
 databaseChangeLog:
 
@@ -59,6 +60,30 @@ databaseChangeLog:
         - dropTable: { tableName: subscriptions }
 
   - changeSet:
+      id: 001-create-user-accounts
+      author: healthtrail
+      comment: Logins only. The person behind a login (patient, doctor, lab staff) points to it.
+      changes:
+        - createTable:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: email,         type: VARCHAR(254), constraints: { nullable: false, unique: true, uniqueConstraintName: user_accounts_email_key } }
+              - column: { name: password_hash, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: role,          type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: enabled,       type: BOOLEAN, defaultValueBoolean: true, constraints: { nullable: false } }
+              - column: { name: last_login_at, type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: created_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE user_accounts
+                ADD CONSTRAINT user_accounts_email_lowercase CHECK (email = lower(email)),
+                ADD CONSTRAINT user_accounts_role_check CHECK (role IN ('PATIENT', 'DOCTOR', 'LAB_STAFF'))
+      rollback:
+        - dropTable: { tableName: user_accounts }
+
+  - changeSet:
       id: 001-create-practitioners
       author: healthtrail
       changes:
@@ -76,6 +101,11 @@ databaseChangeLog:
               - column: { name: languages,        type: "TEXT[]",     defaultValueComputed: "'{}'", constraints: { nullable: false } }
               - column: { name: bio,              type: TEXT,         defaultValue: "",   constraints: { nullable: false } }
               - column: { name: years_experience, type: INTEGER,      constraints: { nullable: false } }
+              # Optional: a doctor can be listed in the directory before getting a login.
+              - column:
+                  name: user_account_id
+                  type: VARCHAR(40)
+                  constraints: { unique: true, uniqueConstraintName: practitioners_user_account_key, foreignKeyName: practitioners_user_account_fk, references: user_accounts(id) }
               - column: { name: created_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
               - column: { name: updated_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
         - sql:
@@ -106,6 +136,10 @@ databaseChangeLog:
               - column: { name: email,      type: VARCHAR(254), constraints: { unique: true, uniqueConstraintName: patients_email_key } }
               - column: { name: identifier, type: VARCHAR(20),  constraints: { nullable: false, unique: true, uniqueConstraintName: patients_identifier_key } }
               - column: { name: area,       type: VARCHAR(80),  constraints: { nullable: false } }
+              - column:
+                  name: user_account_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, unique: true, uniqueConstraintName: patients_user_account_key, foreignKeyName: patients_user_account_fk, references: user_accounts(id) }
               - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
               - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
         - sql:
@@ -114,45 +148,29 @@ databaseChangeLog:
         - dropTable: { tableName: patients }
 
   - changeSet:
-      id: 001-create-user-accounts
+      id: 001-create-lab-staff
       author: healthtrail
       changes:
         - createTable:
-            tableName: user_accounts
+            tableName: lab_staff
             columns:
-              - column: { name: id,            type: VARCHAR(40),  constraints: { primaryKey: true } }
-              - column: { name: email,         type: VARCHAR(254), constraints: { nullable: false, unique: true, uniqueConstraintName: user_accounts_email_key } }
-              - column: { name: password_hash, type: VARCHAR(100), constraints: { nullable: false } }
-              - column: { name: role,          type: VARCHAR(16),  constraints: { nullable: false } }
-              - column: { name: display_name,  type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: id,   type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: name, type: VARCHAR(200), constraints: { nullable: false } }
               - column:
-                  name: patient_id
+                  name: lab_id
                   type: VARCHAR(40)
-                  constraints: { unique: true, uniqueConstraintName: user_accounts_patient_key, foreignKeyName: user_accounts_patient_fk, references: patients(id) }
+                  constraints: { nullable: false, foreignKeyName: lab_staff_lab_fk, references: organizations(id) }
               - column:
-                  name: practitioner_id
+                  name: user_account_id
                   type: VARCHAR(40)
-                  constraints: { unique: true, uniqueConstraintName: user_accounts_practitioner_key, foreignKeyName: user_accounts_practitioner_fk, references: practitioners(id) }
-              - column:
-                  name: organization_id
-                  type: VARCHAR(40)
-                  constraints: { foreignKeyName: user_accounts_organization_fk, references: organizations(id) }
-              - column: { name: enabled,       type: BOOLEAN, defaultValueBoolean: true, constraints: { nullable: false } }
-              - column: { name: last_login_at, type: TIMESTAMP WITH TIME ZONE }
-              - column: { name: created_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
-              - column: { name: updated_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
-        # Each role is linked to exactly what it needs, nothing else.
-        - sql:
-            sql: >
-              ALTER TABLE user_accounts
-                ADD CONSTRAINT user_accounts_email_lowercase CHECK (email = lower(email)),
-                ADD CONSTRAINT user_accounts_role_check CHECK (role IN ('PATIENT', 'DOCTOR', 'LAB_STAFF')),
-                ADD CONSTRAINT user_accounts_role_links CHECK (
-                     (role = 'PATIENT'   AND patient_id IS NOT NULL AND practitioner_id IS NULL     AND organization_id IS NULL)
-                  OR (role = 'DOCTOR'    AND patient_id IS NULL     AND practitioner_id IS NOT NULL AND organization_id IS NOT NULL)
-                  OR (role = 'LAB_STAFF' AND patient_id IS NULL     AND practitioner_id IS NULL     AND organization_id IS NOT NULL))
-      rollback:
-        - dropTable: { tableName: user_accounts }
+                  constraints: { nullable: false, unique: true, uniqueConstraintName: lab_staff_user_account_key, foreignKeyName: lab_staff_user_account_fk, references: user_accounts(id) }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createIndex:
+            tableName: lab_staff
+            indexName: lab_staff_lab_idx
+            columns:
+              - column: { name: lab_id }
 
   - changeSet:
       id: 001-create-refresh-tokens

@@ -9,6 +9,8 @@ import az.healthtrail.identity.account.Role;
 import az.healthtrail.identity.account.UserAccount;
 import az.healthtrail.identity.account.UserAccountRepository;
 import az.healthtrail.identity.common.Sex;
+import az.healthtrail.identity.labstaff.LabStaff;
+import az.healthtrail.identity.labstaff.LabStaffRepository;
 import az.healthtrail.identity.organization.Organization;
 import az.healthtrail.identity.organization.OrganizationRepository;
 import az.healthtrail.identity.organization.OrganizationType;
@@ -32,8 +34,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Runs the real Liquibase changelog on a real PostgreSQL and checks the entities and constraints against it. */
@@ -49,10 +49,10 @@ class IdentitySchemaTest {
     @Autowired SubscriptionRepository subscriptions;
     @Autowired PractitionerRepository practitioners;
     @Autowired PatientRepository patients;
+    @Autowired LabStaffRepository labStaff;
     @Autowired UserAccountRepository accounts;
     @Autowired RefreshTokenRepository refreshTokens;
     @Autowired EntityManager em;
-    @Autowired JdbcTemplate jdbc;
 
     private Organization clinic() {
         return organizations.save(Organization.builder()
@@ -70,21 +70,23 @@ class IdentitySchemaTest {
                 .build());
     }
 
-    private Practitioner doctor(Organization clinic) {
-        return practitioners.save(Practitioner.builder()
+    private UserAccount account(String email, Role role) {
+        return accounts.save(UserAccount.builder().email(email).passwordHash(HASH).role(role).build());
+    }
+
+    private Practitioner.PractitionerBuilder<?, ?> hasanova(Organization clinic) {
+        return Practitioner.builder()
                 .id("pr-hasanova").organization(clinic)
                 .name("Dr. Leyla Hasanova").sex(Sex.FEMALE).specialty("Cardiologist")
                 .languages(List.of("Azerbaijani", "Russian", "English"))
-                .bio("Hypertension.").yearsExperience(14)
-                .build());
+                .bio("Hypertension.").yearsExperience(14);
     }
 
-    private Patient patient() {
-        return patients.save(Patient.builder()
+    private Patient.PatientBuilder<?, ?> elshad(UserAccount account) {
+        return Patient.builder()
                 .id("pt-elshad").name("Elshad Mammadov").birthDate(LocalDate.of(1968, 3, 14)).sex(Sex.MALE)
                 .phone("+994 50 412 37 81").email("Elshad@HealthTrail.demo")
-                .identifier("MDL-1043-7720").area("Narimanov")
-                .build());
+                .identifier("MDL-1043-7720").area("Narimanov").userAccount(account);
     }
 
     private void flushAndClear() {
@@ -93,55 +95,67 @@ class IdentitySchemaTest {
     }
 
     @Test
-    void doctorAccountLinksToPractitionerAndClinic() {
-        Practitioner hasanova = doctor(clinic());
-        accounts.save(UserAccount.forDoctor("u-hasanova", " Leyla.Hasanova@HealthTrail.demo ", HASH, hasanova));
+    void doctorProfilePointsToItsLogin() {
+        UserAccount login = account(" Leyla.Hasanova@HealthTrail.demo ", Role.DOCTOR);
+        practitioners.save(hasanova(clinic()).userAccount(login).build());
         flushAndClear();
 
-        UserAccount loaded = accounts.findByEmail(UserAccount.normalizeEmail("leyla.hasanova@healthtrail.demo")).orElseThrow();
-        assertThat(loaded.getRole()).isEqualTo(Role.DOCTOR);
-        assertThat(loaded.subjectId()).isEqualTo("pr-hasanova");
-        assertThat(loaded.getOrganization().getId()).isEqualTo("org-bcc");
-        assertThat(loaded.getCreatedAt()).isNotNull();
-        assertThat(practitioners.findById("pr-hasanova").orElseThrow().getLanguages())
-                .containsExactly("Azerbaijani", "Russian", "English");
+        UserAccount loaded = accounts.findByEmail("leyla.hasanova@healthtrail.demo").orElseThrow();
+        Practitioner doctor = practitioners.findByUserAccountId(loaded.getId()).orElseThrow();
+        assertThat(doctor.getId()).isEqualTo("pr-hasanova");
+        assertThat(doctor.getOrganization().getId()).isEqualTo("org-bcc");
+        assertThat(doctor.getLanguages()).containsExactly("Azerbaijani", "Russian", "English");
     }
 
     @Test
-    void patientAndLabAccountsResolveTheirSubject() {
-        Patient elshad = patient();
-        Organization nur = lab();
-        accounts.save(UserAccount.forPatient("u-elshad", "elshad@healthtrail.demo", HASH, elshad));
-        accounts.save(UserAccount.forLabStaff("u-nur", "staff@nurlab.demo", HASH, nur));
+    void aDoctorCanBeListedWithoutALogin() {
+        practitioners.save(hasanova(clinic()).build());
         flushAndClear();
 
-        assertThat(accounts.findById("u-elshad").orElseThrow().subjectId()).isEqualTo("pt-elshad");
-        assertThat(accounts.findById("u-nur").orElseThrow().subjectId()).isEqualTo("lab-nur");
-        assertThat(patients.findByPhone("+994 50 412 37 81").orElseThrow().getEmail())
-                .isEqualTo("elshad@healthtrail.demo");
+        assertThat(practitioners.findById("pr-hasanova").orElseThrow().getUserAccount()).isNull();
     }
 
     @Test
-    void databaseRejectsAnAccountLinkedToTheWrongThings() {
-        Organization nur = lab();
-        Patient elshad = patient();
+    void patientAndLabStaffResolveFromTheirLogin() {
+        UserAccount patientLogin = account("elshad@healthtrail.demo", Role.PATIENT);
+        patients.save(elshad(patientLogin).build());
+        UserAccount staffLogin = account("staff@nurlab.demo", Role.LAB_STAFF);
+        labStaff.save(LabStaff.builder().name("Günel Hüseynli").lab(lab()).userAccount(staffLogin).build());
         flushAndClear();
 
-        // A patient account that also claims a lab: the CHECK constraint must refuse it.
-        assertThatThrownBy(() -> jdbc.update("""
-                insert into user_accounts (id, email, password_hash, role, display_name, patient_id,
-                                           organization_id, created_at, updated_at)
-                values ('u-bad', 'bad@healthtrail.demo', ?, 'PATIENT', 'Bad', ?, ?, now(), now())
-                """, HASH, elshad.getId(), nur.getId()))
-                .isInstanceOf(DataIntegrityViolationException.class);
+        Patient patient = patients.findByUserAccountId(patientLogin.getId()).orElseThrow();
+        assertThat(patient.getId()).isEqualTo("pt-elshad");
+        assertThat(patient.getEmail()).isEqualTo("elshad@healthtrail.demo");
+        LabStaff staff = labStaff.findByUserAccountId(staffLogin.getId()).orElseThrow();
+        assertThat(staff.getLab().getId()).isEqualTo("lab-nur");
+        assertThat(staff.getId()).matches("ls-[a-z2-9]{10}");
+    }
+
+    @Test
+    void aLoginWithTheWrongRoleIsRejected() {
+        UserAccount doctorLogin = account("leyla.hasanova@healthtrail.demo", Role.DOCTOR);
+        patients.save(elshad(doctorLogin).build());
+
+        assertThatThrownBy(em::flush)
+                .isInstanceOf(ConstraintViolationException.class)
+                .hasMessageContaining("a patient needs a PATIENT account");
+    }
+
+    @Test
+    void oneLoginBelongsToOnePersonOnly() {
+        UserAccount login = account("leyla.hasanova@healthtrail.demo", Role.DOCTOR);
+        Organization bcc = clinic();
+        practitioners.save(hasanova(bcc).userAccount(login).build());
+        practitioners.save(hasanova(bcc).id("pr-copy").userAccount(login).build());
+
+        assertThatThrownBy(em::flush)
+                .isInstanceOf(PersistenceException.class)
+                .rootCause().hasMessageContaining("practitioners_user_account_key");
     }
 
     @Test
     void validationRejectsADoctorAtALab() {
-        Organization nur = lab();
-        practitioners.save(Practitioner.builder()
-                .organization(nur).name("Dr. Wrong Place").sex(Sex.MALE).specialty("Cardiologist")
-                .yearsExperience(3).build());
+        practitioners.save(hasanova(lab()).build());
 
         assertThatThrownBy(em::flush)
                 .isInstanceOf(ConstraintViolationException.class)
@@ -150,21 +164,9 @@ class IdentitySchemaTest {
 
     @Test
     void validationRejectsABadPatientNumber() {
-        patients.save(Patient.builder()
-                .name("Aysel Karimova").birthDate(LocalDate.of(1997, 5, 2)).sex(Sex.FEMALE)
-                .phone("+994 55 100 20 30").identifier("12345").area("Sabail").build());
+        patients.save(elshad(account("aysel@healthtrail.demo", Role.PATIENT)).identifier("12345").build());
 
         assertThatThrownBy(em::flush).isInstanceOf(ConstraintViolationException.class);
-    }
-
-    @Test
-    void generatedIdsUseTheEntityPrefix() {
-        Patient saved = patients.save(Patient.builder()
-                .name("Aysel Karimova").birthDate(LocalDate.of(1997, 5, 2)).sex(Sex.FEMALE)
-                .phone("+994 55 100 20 30").identifier("MDL-2001-3002").area("Sabail").build());
-        em.flush();
-
-        assertThat(saved.getId()).matches("pt-[a-z2-9]{10}");
     }
 
     @Test
@@ -198,9 +200,8 @@ class IdentitySchemaTest {
 
     @Test
     void reusingARefreshTokenFamilyCanRevokeAllOfIt() {
-        Patient elshad = patient();
-        UserAccount account = accounts.save(UserAccount.forPatient("u-elshad", "elshad@healthtrail.demo", HASH, elshad));
-        RefreshToken first = refreshTokens.save(RefreshToken.issue(account, "a".repeat(64), NOW.plus(14, ChronoUnit.DAYS)));
+        UserAccount login = account("elshad@healthtrail.demo", Role.PATIENT);
+        RefreshToken first = refreshTokens.save(RefreshToken.issue(login, "a".repeat(64), NOW.plus(14, ChronoUnit.DAYS)));
         RefreshToken second = refreshTokens.save(first.rotate("b".repeat(64), NOW.plus(14, ChronoUnit.DAYS)));
         em.flush();
 
