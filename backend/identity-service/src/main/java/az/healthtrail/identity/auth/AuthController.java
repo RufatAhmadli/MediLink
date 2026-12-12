@@ -15,6 +15,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService auth;
+    private final SignupService signup;
+
+    /** Patients only. Returns the same tokens as login, so the new patient is signed in straight away. */
+    @PostMapping("/signup")
+    @ResponseStatus(HttpStatus.CREATED)
+    public TokenResponse signUp(@Valid @RequestBody SignupRequest request) {
+        return signup.signUp(request);
+    }
 
     @PostMapping("/login")
     public TokenResponse login(@Valid @RequestBody LoginRequest request) {
