@@ -1,0 +1,250 @@
+# Demo directory: the clinics, labs and doctors the frontend prototype shows.
+# context "demo": loaded by default; set spring.liquibase.contexts to something else (e.g. "prod") to skip it.
+# Doctors have no login yet (user_account_id stays empty); accounts come with the login feature.
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-demo-organizations
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: org-bcc }
+              - column: { name: type,       value: CLINIC }
+              - column: { name: name,       value: "Baku Cardio Clinic" }
+              - column: { name: short_name, value: "Baku Cardio" }
+              - column: { name: area,       value: Nasimi }
+              - column: { name: address,    value: "41 Samad Vurgun St, Nasimi" }
+              - column: { name: phone,      value: "+994 12 555 01 10" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: org-aile }
+              - column: { name: type,       value: CLINIC }
+              - column: { name: name,       value: "Ailə Medical Center" }
+              - column: { name: short_name, value: "Ailə Medical" }
+              - column: { name: area,       value: Yasamal }
+              - column: { name: address,    value: "12 Sharifzade St, Yasamal" }
+              - column: { name: phone,      value: "+994 12 555 02 20" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: org-sahil }
+              - column: { name: type,       value: CLINIC }
+              - column: { name: name,       value: "Sahil Women's Clinic" }
+              - column: { name: short_name, value: "Sahil" }
+              - column: { name: area,       value: Sabail }
+              - column: { name: address,    value: "7 Neftchilar Ave, Sabail" }
+              - column: { name: phone,      value: "+994 12 555 03 30" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: org-genclik }
+              - column: { name: type,       value: CLINIC }
+              - column: { name: name,       value: "Gənclik Family Clinic" }
+              - column: { name: short_name, value: "Gənclik Family" }
+              - column: { name: area,       value: Narimanov }
+              - column: { name: address,    value: "3 Ataturk Ave, Narimanov" }
+              - column: { name: phone,      value: "+994 12 555 04 40" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: lab-nur }
+              - column: { name: type,       value: LAB }
+              - column: { name: name,       value: "Nur Lab" }
+              - column: { name: short_name, value: "Nur" }
+              - column: { name: area,       value: Narimanov }
+              - column: { name: address,    value: "88 Tabriz St, Narimanov" }
+              - column: { name: phone,      value: "+994 12 555 11 00" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: lab-caspian }
+              - column: { name: type,       value: LAB }
+              - column: { name: name,       value: "Caspian Diagnostics" }
+              - column: { name: short_name, value: "Caspian" }
+              - column: { name: area,       value: Khatai }
+              - column: { name: address,    value: "15 Babek Ave, Khatai" }
+              - column: { name: phone,      value: "+994 12 555 12 00" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+        - insert:
+            tableName: organizations
+            columns:
+              - column: { name: id,         value: lab-merkez }
+              - column: { name: type,       value: LAB }
+              - column: { name: name,       value: "Mərkəz Lab" }
+              - column: { name: short_name, value: "Mərkəz" }
+              - column: { name: area,       value: Nizami }
+              - column: { name: address,    value: "54 Fizuli St, Nizami" }
+              - column: { name: phone,      value: "+994 12 555 13 00" }
+              - column: { name: created_at, valueComputed: now() }
+              - column: { name: updated_at, valueComputed: now() }
+      rollback:
+        - delete: { tableName: organizations, where: "id IN ('org-bcc','org-aile','org-sahil','org-genclik','lab-nur','lab-caspian','lab-merkez')" }
+
+  # Partners: every organization except Gənclik Family Clinic (shown as "not on HealthTrail yet").
+  - changeSet:
+      id: 002-demo-subscriptions
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-bcc }
+              - column: { name: organization_id,    value: org-bcc }
+              - column: { name: plan,               value: PRO }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 152.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-aile }
+              - column: { name: organization_id,    value: org-aile }
+              - column: { name: plan,               value: PRO }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 152.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-sahil }
+              - column: { name: organization_id,    value: org-sahil }
+              - column: { name: plan,               value: PRO }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 152.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-nur }
+              - column: { name: organization_id,    value: lab-nur }
+              - column: { name: plan,               value: ENTERPRISE }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 299.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-caspian }
+              - column: { name: organization_id,    value: lab-caspian }
+              - column: { name: plan,               value: ENTERPRISE }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 299.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+        - insert:
+            tableName: subscriptions
+            columns:
+              - column: { name: id,                 value: sub-demo-merkez }
+              - column: { name: organization_id,    value: lab-merkez }
+              - column: { name: plan,               value: ENTERPRISE }
+              - column: { name: status,             value: ACTIVE }
+              - column: { name: monthly_price_azn,  valueNumeric: 299.00 }
+              - column: { name: started_at,         valueDate: "2026-09-01T00:00:00" }
+              - column: { name: current_period_end, valueDate: "2027-09-01T00:00:00" }
+              - column: { name: created_at,         valueComputed: now() }
+              - column: { name: updated_at,         valueComputed: now() }
+      rollback:
+        - delete: { tableName: subscriptions, where: "id LIKE 'sub-demo-%'" }
+
+  - changeSet:
+      id: 002-demo-practitioners
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: practitioners
+            columns:
+              - column: { name: id,               value: pr-hasanova }
+              - column: { name: organization_id,  value: org-bcc }
+              - column: { name: name,             value: "Dr. Leyla Hasanova" }
+              - column: { name: sex,              value: FEMALE }
+              - column: { name: specialty,        value: "Cardiologist" }
+              - column: { name: languages,        valueComputed: "ARRAY['Azerbaijani','Russian','English']" }
+              - column: { name: bio,              value: "Hypertension, heart rhythm disorders and cardiovascular risk in patients with diabetes." }
+              - column: { name: years_experience, valueNumeric: 14 }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: practitioners
+            columns:
+              - column: { name: id,               value: pr-aliyev }
+              - column: { name: organization_id,  value: org-aile }
+              - column: { name: name,             value: "Dr. Rauf Aliyev" }
+              - column: { name: sex,              value: MALE }
+              - column: { name: specialty,        value: "Endocrinologist" }
+              - column: { name: languages,        valueComputed: "ARRAY['Azerbaijani','Russian','Turkish']" }
+              - column: { name: bio,              value: "Type 1 and type 2 diabetes, thyroid disease and long-term metabolic care." }
+              - column: { name: years_experience, valueNumeric: 19 }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: practitioners
+            columns:
+              - column: { name: id,               value: pr-huseynova }
+              - column: { name: organization_id,  value: org-sahil }
+              - column: { name: name,             value: "Dr. Nigar Huseynova" }
+              - column: { name: sex,              value: FEMALE }
+              - column: { name: specialty,        value: "Gynecologist" }
+              - column: { name: languages,        valueComputed: "ARRAY['Azerbaijani','English']" }
+              - column: { name: bio,              value: "Pregnancy care from first visit to delivery, prenatal screening and women’s health." }
+              - column: { name: years_experience, valueNumeric: 11 }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: practitioners
+            columns:
+              - column: { name: id,               value: pr-ismayilov }
+              - column: { name: organization_id,  value: org-genclik }
+              - column: { name: name,             value: "Dr. Kamran Ismayilov" }
+              - column: { name: sex,              value: MALE }
+              - column: { name: specialty,        value: "General practitioner" }
+              - column: { name: languages,        valueComputed: "ARRAY['Azerbaijani','Russian']" }
+              - column: { name: bio,              value: "Family medicine, check-ups and chronic disease follow-up for adults." }
+              - column: { name: years_experience, valueNumeric: 8 }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: practitioners
+            columns:
+              - column: { name: id,               value: pr-mahmudov }
+              - column: { name: organization_id,  value: org-aile }
+              - column: { name: name,             value: "Dr. Tural Mahmudov" }
+              - column: { name: sex,              value: MALE }
+              - column: { name: specialty,        value: "Neurologist" }
+              - column: { name: languages,        valueComputed: "ARRAY['Azerbaijani','Russian','English']" }
+              - column: { name: bio,              value: "Headache, neuropathy and stroke prevention." }
+              - column: { name: years_experience, valueNumeric: 16 }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+      rollback:
+        - delete: { tableName: practitioners, where: "id IN ('pr-hasanova','pr-aliyev','pr-huseynova','pr-ismayilov','pr-mahmudov')" }

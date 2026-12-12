@@ -4,3 +4,6 @@ databaseChangeLog:
   - include:
       file: changesets/001-identity-schema.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changesets/002-demo-directory.yaml
+      relativeToChangelogFile: true

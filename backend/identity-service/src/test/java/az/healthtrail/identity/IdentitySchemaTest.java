@@ -36,8 +36,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Runs the real Liquibase changelog on a real PostgreSQL and checks the entities and constraints against it. */
-@SpringBootTest
+/**
+ * Runs the real Liquibase changelog on a real PostgreSQL and checks the entities and constraints against it.
+ * The demo data is left out (context "test"), so the tests start from empty tables.
+ */
+@SpringBootTest(properties = "spring.liquibase.contexts=test")
 @Import(PostgresTestcontainer.class)
 @Transactional
 class IdentitySchemaTest {
