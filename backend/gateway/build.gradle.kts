@@ -14,6 +14,8 @@ dependencyManagement {
 dependencies {
     implementation("org.springframework.cloud:spring-cloud-starter-gateway-server-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    // One Swagger UI for all services: http://localhost:8080/
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:${Versions.SPRINGDOC}")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 }
 

@@ -1,5 +1,7 @@
 package az.healthtrail.identity.practitioner;
 
+import az.healthtrail.identity.account.Role;
+import az.healthtrail.identity.account.UserAccount;
 import az.healthtrail.identity.common.Sex;
 import az.healthtrail.identity.organization.Organization;
 import az.healthtrail.shared.domain.BaseEntity;
@@ -8,7 +10,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
@@ -64,9 +68,19 @@ public class Practitioner extends BaseEntity {
     @PositiveOrZero
     private int yearsExperience;
 
+    /** Null while the doctor is only listed in the directory and has no login yet. */
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(unique = true)
+    private UserAccount userAccount;
+
     @AssertTrue(message = "a doctor must belong to a clinic")
     boolean isAtClinic() {
         return organization == null || organization.isClinic();
+    }
+
+    @AssertTrue(message = "a doctor needs a DOCTOR account")
+    boolean isAccountRoleValid() {
+        return userAccount == null || userAccount.getRole() == Role.DOCTOR;
     }
 
     @Override

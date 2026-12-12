@@ -26,6 +26,51 @@ spring:
               uri: ${BOOKING_URL:http://localhost:8085}
               predicates:
                 - Path=/api/bookings/**,/api/availability/**,/api/admin/revenue/**
+            # API docs: /api-docs/<service> is that service's /v3/api-docs, shown in Swagger UI below.
+            - id: identity-docs
+              uri: ${IDENTITY_URL:http://localhost:8081}
+              predicates:
+                - Path=/api-docs/identity
+              filters:
+                - SetPath=/v3/api-docs
+            - id: lab-docs
+              uri: ${LAB_URL:http://localhost:8082}
+              predicates:
+                - Path=/api-docs/lab
+              filters:
+                - SetPath=/v3/api-docs
+            - id: records-docs
+              uri: ${RECORDS_URL:http://localhost:8083}
+              predicates:
+                - Path=/api-docs/records
+              filters:
+                - SetPath=/v3/api-docs
+            - id: consent-docs
+              uri: ${CONSENT_URL:http://localhost:8084}
+              predicates:
+                - Path=/api-docs/consent
+              filters:
+                - SetPath=/v3/api-docs
+            - id: booking-docs
+              uri: ${BOOKING_URL:http://localhost:8085}
+              predicates:
+                - Path=/api-docs/booking
+              filters:
+                - SetPath=/v3/api-docs
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs          # the gateway's own (empty) docs; Swagger UI needs it for its config
+  swagger-ui:
+    path: /swagger-ui.html
+    urls-primary-name: identity
+    urls:                       # the service dropdown in Swagger UI
+      - { name: identity, url: /api-docs/identity }
+      - { name: lab,      url: /api-docs/lab }
+      - { name: records,  url: /api-docs/records }
+      - { name: consent,  url: /api-docs/consent }
+      - { name: booking,  url: /api-docs/booking }
+    persist-authorization: true # keep the pasted token after a page reload
 
 server:
   port: ${PORT:8080}

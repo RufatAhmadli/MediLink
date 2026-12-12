@@ -1,0 +1,239 @@
+# Demo logins for one-click login on stage. Same ids and emails as frontend/src/mock/directory.ts.
+# Every demo account has the password "healthtrail-demo" (stored here only as a BCrypt hash).
+# context "demo": never loaded when LIQUIBASE_CONTEXTS=prod.
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-demo-user-accounts
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-elshad }
+              - column: { name: email,         value: elshad@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: PATIENT }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-aysel }
+              - column: { name: email,         value: aysel@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: PATIENT }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-farid }
+              - column: { name: email,         value: farid@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: PATIENT }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-gunay }
+              - column: { name: email,         value: gunay@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: PATIENT }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-hasanova }
+              - column: { name: email,         value: leyla.hasanova@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: DOCTOR }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-aliyev }
+              - column: { name: email,         value: rauf.aliyev@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: DOCTOR }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-huseynova }
+              - column: { name: email,         value: nigar.huseynova@healthtrail.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: DOCTOR }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-nur }
+              - column: { name: email,         value: staff@nurlab.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: LAB_STAFF }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-caspian }
+              - column: { name: email,         value: staff@caspian.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: LAB_STAFF }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+        - insert:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            value: u-merkez }
+              - column: { name: email,         value: staff@merkezlab.demo }
+              - column: { name: password_hash, value: "$2a$10$bkhAJwSle3wCIX7R2ZfAgOQzJXeXZRA4Qk3ENlbzKnXubzOsFP4TW" }
+              - column: { name: role,          value: LAB_STAFF }
+              - column: { name: enabled,       valueBoolean: true }
+              - column: { name: created_at,    valueComputed: now() }
+              - column: { name: updated_at,    valueComputed: now() }
+      rollback:
+        - delete: { tableName: user_accounts, where: "id IN ('u-elshad','u-aysel','u-farid','u-gunay','u-hasanova','u-aliyev','u-huseynova','u-nur','u-caspian','u-merkez')" }
+
+  - changeSet:
+      id: 003-demo-patients
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: patients
+            columns:
+              - column: { name: id,              value: pt-elshad }
+              - column: { name: name,            value: "Elshad Mammadov" }
+              - column: { name: birth_date,      valueDate: "1968-03-14" }
+              - column: { name: sex,             value: MALE }
+              - column: { name: phone,           value: "+994 50 412 37 81" }
+              - column: { name: email,           value: elshad@healthtrail.demo }
+              - column: { name: identifier,      value: MDL-1043-7720 }
+              - column: { name: area,            value: Narimanov }
+              - column: { name: user_account_id, value: u-elshad }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+        - insert:
+            tableName: patients
+            columns:
+              - column: { name: id,              value: pt-aysel }
+              - column: { name: name,            value: "Aysel Karimova" }
+              - column: { name: birth_date,      valueDate: "1997-05-09" }
+              - column: { name: sex,             value: FEMALE }
+              - column: { name: phone,           value: "+994 55 268 90 14" }
+              - column: { name: email,           value: aysel@healthtrail.demo }
+              - column: { name: identifier,      value: MDL-2210-4481 }
+              - column: { name: area,            value: Yasamal }
+              - column: { name: user_account_id, value: u-aysel }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+        - insert:
+            tableName: patients
+            columns:
+              - column: { name: id,              value: pt-farid }
+              - column: { name: name,            value: "Farid Novruzov" }
+              - column: { name: birth_date,      valueDate: "1981-11-02" }
+              - column: { name: sex,             value: MALE }
+              - column: { name: phone,           value: "+994 51 330 22 47" }
+              - column: { name: email,           value: farid@healthtrail.demo }
+              - column: { name: identifier,      value: MDL-3317-0912 }
+              - column: { name: area,            value: Khatai }
+              - column: { name: user_account_id, value: u-farid }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+        - insert:
+            tableName: patients
+            columns:
+              - column: { name: id,              value: pt-gunay }
+              - column: { name: name,            value: "Gunay Aliyeva" }
+              - column: { name: birth_date,      valueDate: "1990-07-21" }
+              - column: { name: sex,             value: FEMALE }
+              - column: { name: phone,           value: "+994 70 845 61 03" }
+              - column: { name: email,           value: gunay@healthtrail.demo }
+              - column: { name: identifier,      value: MDL-4482-6630 }
+              - column: { name: area,            value: Sabail }
+              - column: { name: user_account_id, value: u-gunay }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+      rollback:
+        - delete: { tableName: patients, where: "id IN ('pt-elshad','pt-aysel','pt-farid','pt-gunay')" }
+
+  # Gives three of the demo doctors from 002 their login.
+  - changeSet:
+      id: 003-demo-doctor-logins
+      author: healthtrail
+      context: demo
+      changes:
+        - update:
+            tableName: practitioners
+            columns:
+              - column: { name: user_account_id, value: u-hasanova }
+            where: "id = 'pr-hasanova'"
+        - update:
+            tableName: practitioners
+            columns:
+              - column: { name: user_account_id, value: u-aliyev }
+            where: "id = 'pr-aliyev'"
+        - update:
+            tableName: practitioners
+            columns:
+              - column: { name: user_account_id, value: u-huseynova }
+            where: "id = 'pr-huseynova'"
+      rollback:
+        - update:
+            tableName: practitioners
+            columns:
+              - column: { name: user_account_id, valueComputed: "NULL" }
+            where: "id IN ('pr-hasanova','pr-aliyev','pr-huseynova')"
+
+  - changeSet:
+      id: 003-demo-lab-staff
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: lab_staff
+            columns:
+              - column: { name: id,              value: ls-nur }
+              - column: { name: name,            value: "Sabina Guliyeva" }
+              - column: { name: lab_id,          value: lab-nur }
+              - column: { name: user_account_id, value: u-nur }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+        - insert:
+            tableName: lab_staff
+            columns:
+              - column: { name: id,              value: ls-caspian }
+              - column: { name: name,            value: "Orkhan Babayev" }
+              - column: { name: lab_id,          value: lab-caspian }
+              - column: { name: user_account_id, value: u-caspian }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+        - insert:
+            tableName: lab_staff
+            columns:
+              - column: { name: id,              value: ls-merkez }
+              - column: { name: name,            value: "Lala Hasanli" }
+              - column: { name: lab_id,          value: lab-merkez }
+              - column: { name: user_account_id, value: u-merkez }
+              - column: { name: created_at,      valueComputed: now() }
+              - column: { name: updated_at,      valueComputed: now() }
+      rollback:
+        - delete: { tableName: lab_staff, where: "id IN ('ls-nur','ls-caspian','ls-merkez')" }

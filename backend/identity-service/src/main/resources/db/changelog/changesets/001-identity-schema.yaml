@@ -1,0 +1,202 @@
+# identity-service schema: clinics and labs, their subscriptions, logins, and the people behind them
+# (patients, doctors, lab staff).
+# Ids are readable strings assigned by the application (e.g. 'org-bcc', 'pt-elshad').
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-organizations
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: organizations
+            columns:
+              - column: { name: id,         type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: type,       type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: name,       type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: short_name, type: VARCHAR(80),  constraints: { nullable: false } }
+              - column: { name: area,       type: VARCHAR(80),  constraints: { nullable: false } }
+              - column: { name: address,    type: VARCHAR(300), constraints: { nullable: false } }
+              - column: { name: phone,      type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: ALTER TABLE organizations ADD CONSTRAINT organizations_type_check CHECK (type IN ('CLINIC', 'LAB'))
+      rollback:
+        - dropTable: { tableName: organizations }
+
+  - changeSet:
+      id: 001-create-subscriptions
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: subscriptions
+            columns:
+              - column: { name: id, type: VARCHAR(40), constraints: { primaryKey: true } }
+              - column:
+                  name: organization_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: subscriptions_organization_fk, references: organizations(id) }
+              - column: { name: plan,               type: VARCHAR(16),    constraints: { nullable: false } }
+              - column: { name: status,             type: VARCHAR(16),    constraints: { nullable: false } }
+              - column: { name: monthly_price_azn,  type: "NUMERIC(10,2)", constraints: { nullable: false } }
+              - column: { name: started_at,         type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: current_period_end, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: cancelled_at,       type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: created_at,         type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,         type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE subscriptions
+                ADD CONSTRAINT subscriptions_plan_check   CHECK (plan IN ('STARTER', 'PRO', 'ENTERPRISE')),
+                ADD CONSTRAINT subscriptions_status_check CHECK (status IN ('TRIAL', 'ACTIVE', 'PAST_DUE', 'CANCELLED')),
+                ADD CONSTRAINT subscriptions_price_check  CHECK (monthly_price_azn >= 0),
+                ADD CONSTRAINT subscriptions_period_check CHECK (current_period_end > started_at),
+                ADD CONSTRAINT subscriptions_cancel_check CHECK ((status = 'CANCELLED') = (cancelled_at IS NOT NULL))
+        # At most one live subscription per organization; cancelled ones stay as billing history.
+        # Partial index: no native Liquibase change for WHERE, so plain SQL with an explicit rollback.
+        - sql:
+            sql: CREATE UNIQUE INDEX subscriptions_one_live_per_org ON subscriptions (organization_id) WHERE status <> 'CANCELLED'
+      rollback:
+        - dropTable: { tableName: subscriptions }
+
+  - changeSet:
+      id: 001-create-user-accounts
+      author: healthtrail
+      comment: Logins only. The person behind a login (patient, doctor, lab staff) points to it.
+      changes:
+        - createTable:
+            tableName: user_accounts
+            columns:
+              - column: { name: id,            type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: email,         type: VARCHAR(254), constraints: { nullable: false, unique: true, uniqueConstraintName: user_accounts_email_key } }
+              - column: { name: password_hash, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: role,          type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: enabled,       type: BOOLEAN, defaultValueBoolean: true, constraints: { nullable: false } }
+              - column: { name: last_login_at, type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: created_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,    type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE user_accounts
+                ADD CONSTRAINT user_accounts_email_lowercase CHECK (email = lower(email)),
+                ADD CONSTRAINT user_accounts_role_check CHECK (role IN ('PATIENT', 'DOCTOR', 'LAB_STAFF'))
+      rollback:
+        - dropTable: { tableName: user_accounts }
+
+  - changeSet:
+      id: 001-create-practitioners
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: practitioners
+            columns:
+              - column: { name: id, type: VARCHAR(40), constraints: { primaryKey: true } }
+              - column:
+                  name: organization_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: practitioners_organization_fk, references: organizations(id) }
+              - column: { name: name,             type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: sex,              type: VARCHAR(8),   constraints: { nullable: false } }
+              - column: { name: specialty,        type: VARCHAR(80),  constraints: { nullable: false } }
+              - column: { name: languages,        type: "TEXT[]",     defaultValueComputed: "'{}'", constraints: { nullable: false } }
+              - column: { name: bio,              type: TEXT,         defaultValue: "",   constraints: { nullable: false } }
+              - column: { name: years_experience, type: INTEGER,      constraints: { nullable: false } }
+              # Optional: a doctor can be listed in the directory before getting a login.
+              - column:
+                  name: user_account_id
+                  type: VARCHAR(40)
+                  constraints: { unique: true, uniqueConstraintName: practitioners_user_account_key, foreignKeyName: practitioners_user_account_fk, references: user_accounts(id) }
+              - column: { name: created_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE practitioners
+                ADD CONSTRAINT practitioners_sex_check        CHECK (sex IN ('MALE', 'FEMALE')),
+                ADD CONSTRAINT practitioners_experience_check CHECK (years_experience >= 0)
+        - createIndex:
+            tableName: practitioners
+            indexName: practitioners_organization_idx
+            columns:
+              - column: { name: organization_id }
+      rollback:
+        - dropTable: { tableName: practitioners }
+
+  - changeSet:
+      id: 001-create-patients
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: patients
+            columns:
+              - column: { name: id,         type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: name,       type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: birth_date, type: DATE,         constraints: { nullable: false } }
+              - column: { name: sex,        type: VARCHAR(8),   constraints: { nullable: false } }
+              - column: { name: phone,      type: VARCHAR(40),  constraints: { nullable: false, unique: true, uniqueConstraintName: patients_phone_key } }
+              - column: { name: email,      type: VARCHAR(254), constraints: { unique: true, uniqueConstraintName: patients_email_key } }
+              - column: { name: identifier, type: VARCHAR(20),  constraints: { nullable: false, unique: true, uniqueConstraintName: patients_identifier_key } }
+              - column: { name: area,       type: VARCHAR(80),  constraints: { nullable: false } }
+              - column:
+                  name: user_account_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, unique: true, uniqueConstraintName: patients_user_account_key, foreignKeyName: patients_user_account_fk, references: user_accounts(id) }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: ALTER TABLE patients ADD CONSTRAINT patients_sex_check CHECK (sex IN ('MALE', 'FEMALE'))
+      rollback:
+        - dropTable: { tableName: patients }
+
+  - changeSet:
+      id: 001-create-lab-staff
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: lab_staff
+            columns:
+              - column: { name: id,   type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: name, type: VARCHAR(200), constraints: { nullable: false } }
+              - column:
+                  name: lab_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: lab_staff_lab_fk, references: organizations(id) }
+              - column:
+                  name: user_account_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, unique: true, uniqueConstraintName: lab_staff_user_account_key, foreignKeyName: lab_staff_user_account_fk, references: user_accounts(id) }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createIndex:
+            tableName: lab_staff
+            indexName: lab_staff_lab_idx
+            columns:
+              - column: { name: lab_id }
+
+  - changeSet:
+      id: 001-create-refresh-tokens
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: refresh_tokens
+            columns:
+              - column: { name: id, type: VARCHAR(40), constraints: { primaryKey: true } }
+              - column:
+                  name: user_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: refresh_tokens_user_fk, references: user_accounts(id), deleteCascade: true }
+              - column: { name: token_hash, type: VARCHAR(64), constraints: { nullable: false, unique: true, uniqueConstraintName: refresh_tokens_token_hash_key } }
+              - column: { name: family_id,  type: VARCHAR(40), constraints: { nullable: false } }
+              - column: { name: expires_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: revoked_at, type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createIndex:
+            tableName: refresh_tokens
+            indexName: refresh_tokens_user_idx
+            columns:
+              - column: { name: user_id }
+        - createIndex:
+            tableName: refresh_tokens
+            indexName: refresh_tokens_family_idx
+            columns:
+              - column: { name: family_id }

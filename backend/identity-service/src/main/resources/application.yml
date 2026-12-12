@@ -9,9 +9,24 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it matches the entities.
-  flyway:
-    locations: classpath:db/migration
+      ddl-auto: validate   # Liquibase owns the schema; Hibernate only checks it matches the entities.
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: ${LIQUIBASE_CONTEXTS:demo}   # "demo" also loads the demo directory; use "prod" to skip it
+  mvc:
+    problemdetails:
+      enabled: true   # errors are returned as standard ProblemDetail JSON (RFC 9457)
+
+healthtrail:
+  auth:
+    issuer: healthtrail-identity
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+    private-key: ${JWT_PRIVATE_KEY:}            # empty: a temporary key is generated (local only)
+    demo-login: ${DEMO_LOGIN_ENABLED:true}      # one-click login into .demo accounts; false with real data
+
+springdoc:
+  paths-to-exclude: /internal/**, /.well-known/**   # not reachable through the gateway, so hidden from Swagger UI
 
 server:
   port: ${PORT:8081}

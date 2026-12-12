@@ -29,7 +29,7 @@ docker compose up -d postgres          # from the repository root
 ./gradlew :identity-service:bootRun    # from backend/
 ```
 
-Each service creates its tables on startup with Flyway (`src/main/resources/db/migration`).
+Each service creates and updates its tables on startup with Liquibase. The changelog lives in `src/main/resources/db/changelog/`: `db.changelog-master.yaml` lists the change files in order.
 
 ## Container images
 
@@ -48,3 +48,30 @@ Every service reads its settings from environment variables, with local defaults
 | `PORT` | all | HTTP port |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | services | The service's own database |
 | `IDENTITY_URL`, `LAB_URL`, `RECORDS_URL`, `CONSENT_URL`, `BOOKING_URL` | gateway | Where each service is reachable |
+| `JWT_PRIVATE_KEY` | identity | Key that signs access tokens; generated per start when empty (local only) |
+| `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
+| `LIQUIBASE_CONTEXTS` | identity | `demo` (default) loads demo data, `prod` skips it |
+
+## Demo accounts
+
+Loaded with the demo data. Every account's password is `healthtrail-demo`, or use one-click login:
+`GET /api/auth/demo-accounts`, then `POST /api/auth/demo-login {"userId": "u-elshad"}`.
+
+| Role | Accounts |
+| --- | --- |
+| Patient | `elshad@healthtrail.demo`, `aysel@healthtrail.demo`, `farid@healthtrail.demo`, `gunay@healthtrail.demo` |
+| Doctor | `leyla.hasanova@healthtrail.demo`, `rauf.aliyev@healthtrail.demo`, `nigar.huseynova@healthtrail.demo` |
+| Lab staff | `staff@nurlab.demo`, `staff@caspian.demo`, `staff@merkezlab.demo` |
+
+## Identity API
+
+| Method and path | Login | What it does |
+| --- | --- | --- |
+| `POST /api/auth/signup` | no | New patient; returns tokens |
+| `POST /api/auth/login` | no | Email and password; returns tokens |
+| `POST /api/auth/refresh` | no | New token pair; the old refresh token stops working |
+| `POST /api/auth/logout` | no | Ends the login of that refresh token |
+| `GET /api/me` | yes | The signed-in user, plus the full profile for patients |
+| `GET /api/directory/...` | no | Clinics, labs and doctors |
+| `GET /.well-known/jwks.json` | no | Public key for checking access tokens |
+| `GET /internal/patients/{id}`, `?ids=` | private network | Patient names for other services |
