@@ -2,8 +2,10 @@ package az.healthtrail.lab;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import az.healthtrail.shared.security.CurrentUser;
 import az.healthtrail.shared.test.PostgresTestcontainer;
 import az.healthtrail.shared.test.TestTokens;
 import java.time.Instant;
@@ -32,6 +34,11 @@ class ServiceSecurityTest {
         @GetMapping("/api/lab/test/anyone")
         String anyone() {
             return "ok";
+        }
+
+        @GetMapping("/api/lab/test/whoami")
+        CurrentUser whoami(CurrentUser user) {
+            return user;
         }
 
         @GetMapping("/api/lab/test/staff-only")
@@ -72,6 +79,24 @@ class ServiceSecurityTest {
                 .andExpect(status().isOk());
         mvc.perform(get("/api/lab/test/staff-only").header("Authorization", tokens.bearer(tokens.patient("pt-elshad"))))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void controllersGetTheCallerFromTheToken() throws Exception {
+        mvc.perform(get("/api/lab/test/whoami").header("Authorization", tokens.bearer(tokens.doctor("pr-hasanova", "org-bcc"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountId").value("u-pr-hasanova"))
+                .andExpect(jsonPath("$.role").value("DOCTOR"))
+                .andExpect(jsonPath("$.personId").value("pr-hasanova"))
+                .andExpect(jsonPath("$.organizationId").value("org-bcc"))
+                .andExpect(jsonPath("$.doctor").value(true));
+    }
+
+    @Test
+    void currentUserIsNotAnApiParameter() throws Exception {
+        mvc.perform(get("/v3/api-docs"))
+                .andExpect(jsonPath("$.paths['/api/lab/test/whoami'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/lab/test/whoami'].get.parameters").doesNotExist());
     }
 
     @Test
