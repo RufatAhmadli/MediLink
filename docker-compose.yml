@@ -1,0 +1,81 @@
+# The whole HealthTrail system on one machine.
+#   Database only (run services from the IDE):   docker compose up -d postgres
+#   Everything in containers:                    docker compose --profile apps up --build
+#                                                then open http://localhost:3000
+name: healthtrail
+
+x-service: &service
+  build: ./backend
+  profiles: [apps]
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres   # local only
+    ports:
+      - "5433:5432"                 # 5433 so it never clashes with a Postgres already installed on the laptop
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  identity-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: identity-service } }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/identity", PORT: "8080" }
+
+  lab-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: lab-service } }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/lab", PORT: "8080" }
+
+  records-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: records-service } }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/records", PORT: "8080" }
+
+  consent-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: consent-service } }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/consent", PORT: "8080" }
+
+  booking-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: booking-service } }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/booking", PORT: "8080" }
+
+  gateway:
+    build: { context: ./backend, args: { SERVICE: gateway } }
+    profiles: [apps]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      IDENTITY_URL: http://identity-service:8080
+      LAB_URL: http://lab-service:8080
+      RECORDS_URL: http://records-service:8080
+      CONSENT_URL: http://consent-service:8080
+      BOOKING_URL: http://booking-service:8080
+    depends_on: [identity-service, lab-service, records-service, consent-service, booking-service]
+
+  frontend:
+    build: ./frontend
+    profiles: [apps]
+    restart: unless-stopped
+    ports:
+      - "3000:80"          # the React app; nginx forwards /api and /fhir to the gateway
+    depends_on: [gateway]
+
+volumes:
+  pgdata:
