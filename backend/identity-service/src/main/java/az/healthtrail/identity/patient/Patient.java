@@ -77,6 +77,7 @@ public class Patient extends BaseEntity {
     @JoinColumn(unique = true, updatable = false)
     private UserAccount userAccount;
 
+    @PrePersist
     @PreUpdate
     void normalizeEmail() {
         email = email == null || email.isBlank() ? null : UserAccount.normalizeEmail(email);

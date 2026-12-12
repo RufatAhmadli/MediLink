@@ -55,6 +55,7 @@ public class UserAccount extends BaseEntity {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
+    @PrePersist
     @PreUpdate
     void normalize() {
         email = normalizeEmail(email);
