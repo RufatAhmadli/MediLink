@@ -1,1 +1,2 @@
 az.healthtrail.shared.openapi.OpenApiAutoConfiguration
+az.healthtrail.shared.security.ServiceSecurityAutoConfiguration

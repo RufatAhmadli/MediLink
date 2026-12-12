@@ -12,9 +12,12 @@ dependencies {
     compileOnly("org.springframework:spring-web")
     compileOnly("org.springframework.boot:spring-boot-autoconfigure")
     compileOnly("org.springdoc:springdoc-openapi-starter-webmvc-api:${Versions.SPRINGDOC}")
+    compileOnly("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
+    compileOnly("org.springframework:spring-webmvc")
 
     // Test helpers every service reuses (a throwaway PostgreSQL in Docker).
     testFixturesApi("org.springframework.boot:spring-boot-testcontainers")
     testFixturesApi("org.testcontainers:testcontainers-postgresql")
     testFixturesImplementation("org.springframework.boot:spring-boot-test")
+    testFixturesApi("org.springframework.security:spring-security-oauth2-jose")
 }
