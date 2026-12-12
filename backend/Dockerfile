@@ -1,13 +1,16 @@
 # Builds the image of one service:
 #   docker build --build-arg SERVICE=identity-service -t healthtrail/identity-service .
-# The build stage compiles every service at once and does not depend on SERVICE, so Docker Compose
+#
+# By default the build stage compiles every service at once and does not depend on SERVICE, so Docker Compose
 # reuses it for all six images instead of compiling six times.
-# On Railway, set a SERVICE variable on each service; Railway passes it in as the build argument.
+# On Railway each service builds alone: set both SERVICE and BUILD_ONLY to the service name
+# (e.g. identity-service) so only that service is compiled. See docs/deployment.md.
 
 FROM eclipse-temurin:21-jdk AS build
+ARG BUILD_ONLY
 WORKDIR /src
 COPY . .
-RUN chmod +x gradlew && ./gradlew bootJar --no-daemon --console=plain -x test
+RUN chmod +x gradlew && ./gradlew "${BUILD_ONLY:+:${BUILD_ONLY}:}bootJar" --no-daemon --console=plain -x test
 
 FROM eclipse-temurin:21-jre
 ARG SERVICE

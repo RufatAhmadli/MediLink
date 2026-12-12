@@ -1,0 +1,52 @@
+# Deployment
+
+| Part | Where | Deploys when |
+| --- | --- | --- |
+| Frontend | Vercel | every push to `main` |
+| Backend (gateway + 5 services) | Railway | every push to `main`, **after CI passes** |
+
+CI (`.github/workflows/ci.yml`) runs on every push and pull request: frontend lint and build, backend build and tests. Only the parts that changed are checked.
+
+## Vercel (frontend)
+
+Project → Settings → Build and Deployment → **Root Directory**: `frontend`.
+
+## Railway (backend), one-time setup
+
+1. **Project:** New Project → Deploy from GitHub repo → this repository.
+2. **Database:** add one PostgreSQL. Open its query tab and run `backend/docker/postgres/01-create-databases.sql` **with your own strong passwords** in place of the local ones.
+3. **Services:** create 6 services from the repo: `gateway`, `identity-service`, `lab-service`, `records-service`, `consent-service`, `booking-service`. For each one:
+
+   | Setting | Value |
+   | --- | --- |
+   | Root Directory | `/backend` |
+   | Builder | Dockerfile (`Dockerfile`) |
+   | Watch Paths | `/backend/<service>/**`, `/backend/shared-lib/**`, `/backend/buildSrc/**`, `/backend/gradle/**`, `/backend/*.kts`, `/backend/Dockerfile` |
+   | Healthcheck Path | `/actuator/health/readiness` |
+   | Wait for CI | **on** |
+   | Variables | `SERVICE=<service>`, `BUILD_ONLY=<service>`, `PORT=8080` |
+
+4. **Database variables** (each business service, its own database and user):
+
+   ```
+   DB_URL=jdbc:postgresql://${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/identity
+   DB_USER=identity
+   DB_PASSWORD=<the password you chose for identity>
+   ```
+
+5. **Gateway variables**, using Railway's private network:
+
+   ```
+   IDENTITY_URL=http://identity-service.railway.internal:8080
+   LAB_URL=http://lab-service.railway.internal:8080
+   RECORDS_URL=http://records-service.railway.internal:8080
+   CONSENT_URL=http://consent-service.railway.internal:8080
+   BOOKING_URL=http://booking-service.railway.internal:8080
+   ```
+
+6. **Public access:** generate a public domain for the **gateway only**. The other services stay private.
+7. **Connect the frontend:** in `frontend/vercel.json`, forward `/api` and `/fhir` to the gateway's domain.
+
+## Recommended on GitHub
+
+Settings → Branches → protect `main` and require the **CI passed** check before merging.
