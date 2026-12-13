@@ -21,6 +21,9 @@ healthtrail:
     identity-url: ${IDENTITY_URL:http://localhost:8081}   # access tokens are checked with identity's public key
   lab:
     signing-key: ${LAB_SIGNING_KEY:}   # empty: a temporary key is generated (local only)
+    records-url: ${RECORDS_URL:http://localhost:8083}   # published results are sent here through the outbox
+    outbox:
+      poll-interval: 5s
 
 server:
   port: ${PORT:8082}

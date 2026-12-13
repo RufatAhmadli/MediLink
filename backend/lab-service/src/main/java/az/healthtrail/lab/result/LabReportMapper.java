@@ -14,6 +14,9 @@ public interface LabReportMapper {
 
     ObservationDto toDto(Observation observation);
 
+    @Mapping(target = "reportId", source = "id")
+    LabResultMessage toMessage(LabReport report);
+
     @Mapping(target = "reportId", source = "report.id")
     @Mapping(target = "signedBy", source = "report.performerName")
     @Mapping(target = "signedAt", source = "report.issuedAt")

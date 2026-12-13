@@ -3,6 +3,7 @@ package az.healthtrail.lab.result;
 import az.healthtrail.lab.catalog.CatalogTest;
 import az.healthtrail.lab.catalog.CatalogTestRepository;
 import az.healthtrail.lab.catalog.TestDefinition;
+import az.healthtrail.lab.outbox.Outbox;
 import az.healthtrail.lab.patient.IdentityClient;
 import az.healthtrail.lab.patient.PatientSummary;
 import az.healthtrail.lab.signing.ResultSigner;
@@ -25,7 +26,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Publishing lab results: check the values against the catalog, mark them low/normal/high, sign, save. */
+/**
+ * Publishing lab results: check the values against the catalog, mark them low/normal/high, sign, save, and queue a
+ * message for records-service in the same transaction.
+ */
 @Service
 @RequiredArgsConstructor
 public class LabResultService {
@@ -35,6 +39,7 @@ public class LabResultService {
     private final IdentityClient identity;
     private final ResultSigner signer;
     private final LabReportMapper mapper;
+    private final Outbox outbox;
     private final Clock clock;
 
     @Transactional
@@ -62,7 +67,9 @@ public class LabResultService {
                 .signingKeyId(signer.keyId())
                 .build();
         report.attachSignature(signer.sign(report));
-        return mapper.toDto(reports.save(report));
+        reports.save(report);
+        outbox.add(LabResultMessage.TYPE, report.getId(), mapper.toMessage(report));   // same transaction
+        return mapper.toDto(report);
     }
 
     @Transactional(readOnly = true)
