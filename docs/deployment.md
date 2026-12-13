@@ -48,7 +48,15 @@ Project → Settings → Build and Deployment → **Root Directory**: `frontend`
    LIQUIBASE_CONTEXTS=demo                         # loads demo data; use prod to skip it
    ```
 
-   Create the key once and paste the whole output, including the BEGIN/END lines:
+   lab-service also needs:
+
+   ```
+   RECORDS_URL=http://records-service.railway.internal:8080   # published results are sent here
+   LAB_SIGNING_KEY=<RSA private key, PKCS#8 PEM>               # without it, results stop verifying after a restart
+   ```
+
+   Create each key once (a different one for identity and lab) and paste the whole output, including the BEGIN/END
+   lines:
 
    ```
    openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048
