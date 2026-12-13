@@ -12,6 +12,9 @@ spring:
       ddl-auto: validate   # Liquibase owns the schema; Hibernate only checks it matches the entities.
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+  mvc:
+    problemdetails:
+      enabled: true   # errors are returned as standard ProblemDetail JSON (RFC 9457)
 
 healthtrail:
   security:
