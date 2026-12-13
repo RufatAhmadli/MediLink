@@ -1,0 +1,61 @@
+# Published lab results (FHIR DiagnosticReport + Observations). Never changed after publishing: they are signed.
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-create-lab-reports
+      author: healthtrail
+      comment: Patient and staff names are copied in, so the lab's list needs no calls to identity-service.
+      changes:
+        - createTable:
+            tableName: lab_reports
+            columns:
+              - column: { name: id,             type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: patient_id,     type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: patient_name,   type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: patient_number, type: VARCHAR(20),  constraints: { nullable: false } }
+              - column: { name: lab_id,         type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: performer_id,   type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: performer_name, type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: test_ids,       type: "TEXT[]",     constraints: { nullable: false } }
+              - column: { name: issued_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: signature,      type: TEXT,         constraints: { nullable: false } }
+              - column: { name: signing_key_id, type: VARCHAR(64),  constraints: { nullable: false } }
+              - column: { name: created_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createIndex:
+            tableName: lab_reports
+            indexName: lab_reports_lab_issued_idx
+            columns:
+              - column: { name: lab_id }
+              - column: { name: issued_at, descending: true }
+      rollback:
+        - dropTable: { tableName: lab_reports }
+
+  - changeSet:
+      id: 003-create-observations
+      author: healthtrail
+      comment: One measured value. Unit and reference range are copied from the catalog at publishing time.
+      changes:
+        - createTable:
+            tableName: observations
+            columns:
+              - column: { name: id, type: VARCHAR(40), constraints: { primaryKey: true } }
+              - column:
+                  name: report_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: observations_report_fk, references: lab_reports(id) }
+              - column: { name: position,       type: INTEGER,         constraints: { nullable: false } }
+              - column: { name: loinc,          type: VARCHAR(20),     constraints: { nullable: false } }
+              - column: { name: name,           type: VARCHAR(200),    constraints: { nullable: false } }
+              - column: { name: unit,           type: VARCHAR(20),     constraints: { nullable: false } }
+              - column: { name: value,          type: "NUMERIC(12,3)", constraints: { nullable: false } }
+              - column: { name: ref_low,        type: "NUMERIC(12,3)" }
+              - column: { name: ref_high,       type: "NUMERIC(12,3)" }
+              - column: { name: interpretation, type: VARCHAR(8),      constraints: { nullable: false } }
+              - column: { name: created_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - addUniqueConstraint: { tableName: observations, columnNames: "report_id, position", constraintName: observations_report_position_key }
+        - sql:
+            sql: ALTER TABLE observations ADD CONSTRAINT observations_interpretation_check CHECK (interpretation IN ('LOW', 'NORMAL', 'HIGH'))
+      rollback:
+        - dropTable: { tableName: observations }
