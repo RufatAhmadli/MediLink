@@ -1,2 +1,6 @@
 # Liquibase changelog: include each change file in order. Never edit a change file that has already run.
-databaseChangeLog: []
+databaseChangeLog:
+  - include: { file: changesets/001-catalog-schema.yaml, relativeToChangelogFile: true }
+  - include: { file: changesets/002-catalog-data.yaml,   relativeToChangelogFile: true }
+  - include: { file: changesets/003-results-schema.yaml, relativeToChangelogFile: true }
+  - include: { file: changesets/004-outbox-schema.yaml,  relativeToChangelogFile: true }

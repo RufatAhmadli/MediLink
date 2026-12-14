@@ -50,6 +50,8 @@ Every service reads its settings from environment variables, with local defaults
 | `IDENTITY_URL`, `LAB_URL`, `RECORDS_URL`, `CONSENT_URL`, `BOOKING_URL` | gateway | Where each service is reachable |
 | `IDENTITY_URL` | lab, records, consent, booking | Where to fetch the public key that checks access tokens |
 | `JWT_PRIVATE_KEY` | identity | Key that signs access tokens; generated per start when empty (local only) |
+| `LAB_SIGNING_KEY` | lab | Key that signs lab results; generated per start when empty (local only) |
+| `RECORDS_URL` | lab | Where published results are sent (records-service) |
 | `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
 | `LIQUIBASE_CONTEXTS` | identity | `demo` (default) loads demo data, `prod` skips it |
 
@@ -86,4 +88,21 @@ Loaded with the demo data. Every account's password is `healthtrail-demo`, or us
 | `GET /api/me` | yes | The signed-in user, plus the full profile for patients |
 | `GET /api/directory/...` | no | Clinics, labs and doctors |
 | `GET /.well-known/jwks.json` | no | Public key for checking access tokens |
-| `GET /internal/patients/{id}`, `?ids=` | private network | Patient names for other services |
+| `GET /internal/patients/{id}`, `?ids=`, `?number=` | private network | Patients for other services, also by card number |
+
+## Lab API
+
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| `GET /api/lab/catalog` | anyone logged in | Tests, prices and the values each one measures |
+| `GET /api/lab/patients?number=MDL-…` | lab staff | Find a patient by their card number (asks identity) |
+| `POST /api/lab/results` | lab staff | Publish a signed result: `{patientId, testIds, values: {loinc: value}}` |
+| `GET /api/lab/results`, `/{id}` | lab staff | Their own lab's results, newest first |
+| `GET /api/lab/results/{id}/verify` | anyone logged in | `valid: false` if anything changed after signing |
+
+Values are rounded to the catalog's decimals and marked `LOW`, `NORMAL` or `HIGH` from the reference range.
+The result is signed (SHA256withRSA over a fixed text form, see `ResultSigner`) and saved together with an
+`outbox_events` row. `OutboxRelay` sends due rows to `RECORDS_URL/internal/lab-results` every 5 seconds; if records
+is down it retries after 5 s, 10 s, 20 s, … up to every 10 minutes, so no result is lost. Each message carries an
+`X-Event-Id` header, so records can ignore one it already has. Design diagram: `docs/diagrams/lab-service.excalidraw`
+(open it on excalidraw.com).

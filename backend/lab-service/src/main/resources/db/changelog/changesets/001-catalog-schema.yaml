@@ -1,0 +1,58 @@
+# lab-service catalog: the analytes a lab measures (LOINC) and the tests a patient can order.
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-test-definitions
+      author: healthtrail
+      comment: One measured value, e.g. HbA1c in %. Reference ranges are simplified adult ranges for the demo.
+      changes:
+        - createTable:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      type: VARCHAR(20),  constraints: { primaryKey: true } }
+              - column: { name: name,       type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: short_name, type: VARCHAR(60),  constraints: { nullable: false } }
+              - column: { name: unit,       type: VARCHAR(20),  constraints: { nullable: false } }
+              - column: { name: ref_low,    type: "NUMERIC(12,3)" }
+              - column: { name: ref_high,   type: "NUMERIC(12,3)" }
+              - column: { name: decimals,   type: SMALLINT, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE test_definitions
+                ADD CONSTRAINT test_definitions_decimals_check CHECK (decimals BETWEEN 0 AND 3),
+                ADD CONSTRAINT test_definitions_range_check CHECK (ref_low IS NULL OR ref_high IS NULL OR ref_low < ref_high)
+      rollback:
+        - dropTable: { tableName: test_definitions }
+
+  - changeSet:
+      id: 001-create-catalog-tests
+      author: healthtrail
+      comment: What a patient orders, e.g. "Lipid panel". A panel measures several analytes.
+      changes:
+        - createTable:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: name,       type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: loinc,      type: VARCHAR(20),  constraints: { nullable: false } }
+              - column: { name: price_azn,  type: "NUMERIC(8,2)", constraints: { nullable: false } }
+              - column: { name: sort_order, type: SMALLINT, constraints: { nullable: false } }
+        - sql:
+            sql: ALTER TABLE catalog_tests ADD CONSTRAINT catalog_tests_price_check CHECK (price_azn >= 0)
+        - createTable:
+            tableName: catalog_test_components
+            columns:
+              - column:
+                  name: catalog_test_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: catalog_test_components_test_fk, references: catalog_tests(id) }
+              - column:
+                  name: loinc
+                  type: VARCHAR(20)
+                  constraints: { nullable: false, foreignKeyName: catalog_test_components_loinc_fk, references: test_definitions(loinc) }
+              - column: { name: position, type: INTEGER,  constraints: { nullable: false } }
+        - addPrimaryKey: { tableName: catalog_test_components, columnNames: "catalog_test_id, position", constraintName: catalog_test_components_pk }
+        - addUniqueConstraint: { tableName: catalog_test_components, columnNames: "catalog_test_id, loinc", constraintName: catalog_test_components_once }
+      rollback:
+        - dropTable: { tableName: catalog_test_components }
+        - dropTable: { tableName: catalog_tests }

@@ -1,0 +1,298 @@
+# Reference data, loaded in every environment (no context): same list as frontend/src/mock/catalog.ts.
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-load-test-definitions
+      author: healthtrail
+      changes:
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "4548-4" }
+              - column: { name: name,       value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: short_name, value: "HbA1c" }
+              - column: { name: unit,       value: "%" }
+              - column: { name: ref_low,    valueNumeric: 4.0 }
+              - column: { name: ref_high,   valueNumeric: 5.6 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2345-7" }
+              - column: { name: name,       value: "Glucose, fasting" }
+              - column: { name: short_name, value: "Glucose" }
+              - column: { name: unit,       value: "mmol/L" }
+              - column: { name: ref_low,    valueNumeric: 3.9 }
+              - column: { name: ref_high,   valueNumeric: 5.5 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2093-3" }
+              - column: { name: name,       value: "Total cholesterol" }
+              - column: { name: short_name, value: "Cholesterol" }
+              - column: { name: unit,       value: "mmol/L" }
+              - column: { name: ref_high,   valueNumeric: 5.2 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2089-1" }
+              - column: { name: name,       value: "LDL cholesterol" }
+              - column: { name: short_name, value: "LDL" }
+              - column: { name: unit,       value: "mmol/L" }
+              - column: { name: ref_high,   valueNumeric: 3.0 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2571-8" }
+              - column: { name: name,       value: "Triglycerides" }
+              - column: { name: short_name, value: "Triglycerides" }
+              - column: { name: unit,       value: "mmol/L" }
+              - column: { name: ref_high,   valueNumeric: 1.7 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2160-0" }
+              - column: { name: name,       value: "Creatinine" }
+              - column: { name: short_name, value: "Creatinine" }
+              - column: { name: unit,       value: "µmol/L" }
+              - column: { name: ref_low,    valueNumeric: 62 }
+              - column: { name: ref_high,   valueNumeric: 115 }
+              - column: { name: decimals,   valueNumeric: 0 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "718-7" }
+              - column: { name: name,       value: "Hemoglobin" }
+              - column: { name: short_name, value: "Hemoglobin" }
+              - column: { name: unit,       value: "g/L" }
+              - column: { name: ref_low,    valueNumeric: 120 }
+              - column: { name: ref_high,   valueNumeric: 160 }
+              - column: { name: decimals,   valueNumeric: 0 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "6690-2" }
+              - column: { name: name,       value: "White blood cells" }
+              - column: { name: short_name, value: "WBC" }
+              - column: { name: unit,       value: "10⁹/L" }
+              - column: { name: ref_low,    valueNumeric: 4.0 }
+              - column: { name: ref_high,   valueNumeric: 10.0 }
+              - column: { name: decimals,   valueNumeric: 1 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "777-3" }
+              - column: { name: name,       value: "Platelets" }
+              - column: { name: short_name, value: "Platelets" }
+              - column: { name: unit,       value: "10⁹/L" }
+              - column: { name: ref_low,    valueNumeric: 150 }
+              - column: { name: ref_high,   valueNumeric: 400 }
+              - column: { name: decimals,   valueNumeric: 0 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "3016-3" }
+              - column: { name: name,       value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: short_name, value: "TSH" }
+              - column: { name: unit,       value: "mIU/L" }
+              - column: { name: ref_low,    valueNumeric: 0.4 }
+              - column: { name: ref_high,   valueNumeric: 4.0 }
+              - column: { name: decimals,   valueNumeric: 2 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "2276-4" }
+              - column: { name: name,       value: "Ferritin" }
+              - column: { name: short_name, value: "Ferritin" }
+              - column: { name: unit,       value: "ng/mL" }
+              - column: { name: ref_low,    valueNumeric: 15 }
+              - column: { name: ref_high,   valueNumeric: 150 }
+              - column: { name: decimals,   valueNumeric: 0 }
+        - insert:
+            tableName: test_definitions
+            columns:
+              - column: { name: loinc,      value: "1989-3" }
+              - column: { name: name,       value: "Vitamin D (25-OH)" }
+              - column: { name: short_name, value: "Vitamin D" }
+              - column: { name: unit,       value: "ng/mL" }
+              - column: { name: ref_low,    valueNumeric: 30 }
+              - column: { name: ref_high,   valueNumeric: 100 }
+              - column: { name: decimals,   valueNumeric: 0 }
+      rollback:
+        - delete: { tableName: test_definitions }
+
+  - changeSet:
+      id: 002-load-catalog-tests
+      author: healthtrail
+      changes:
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "hba1c" }
+              - column: { name: name,       value: "HbA1c" }
+              - column: { name: loinc,      value: "4548-4" }
+              - column: { name: price_azn,  valueNumeric: 18 }
+              - column: { name: sort_order, valueNumeric: 1 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "hba1c" }
+              - column: { name: loinc,           value: "4548-4" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "glucose" }
+              - column: { name: name,       value: "Fasting glucose" }
+              - column: { name: loinc,      value: "2345-7" }
+              - column: { name: price_azn,  valueNumeric: 6 }
+              - column: { name: sort_order, valueNumeric: 2 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "glucose" }
+              - column: { name: loinc,           value: "2345-7" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "cholesterol" }
+              - column: { name: name,       value: "Total cholesterol" }
+              - column: { name: loinc,      value: "2093-3" }
+              - column: { name: price_azn,  valueNumeric: 7 }
+              - column: { name: sort_order, valueNumeric: 3 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "cholesterol" }
+              - column: { name: loinc,           value: "2093-3" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "lipid" }
+              - column: { name: name,       value: "Lipid panel" }
+              - column: { name: loinc,      value: "57698-3" }
+              - column: { name: price_azn,  valueNumeric: 22 }
+              - column: { name: sort_order, valueNumeric: 4 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "lipid" }
+              - column: { name: loinc,           value: "2093-3" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "lipid" }
+              - column: { name: loinc,           value: "2089-1" }
+              - column: { name: position,        valueNumeric: 1 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "lipid" }
+              - column: { name: loinc,           value: "2571-8" }
+              - column: { name: position,        valueNumeric: 2 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "creatinine" }
+              - column: { name: name,       value: "Creatinine" }
+              - column: { name: loinc,      value: "2160-0" }
+              - column: { name: price_azn,  valueNumeric: 7 }
+              - column: { name: sort_order, valueNumeric: 5 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "creatinine" }
+              - column: { name: loinc,           value: "2160-0" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "cbc" }
+              - column: { name: name,       value: "Complete blood count" }
+              - column: { name: loinc,      value: "58410-2" }
+              - column: { name: price_azn,  valueNumeric: 12 }
+              - column: { name: sort_order, valueNumeric: 6 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "cbc" }
+              - column: { name: loinc,           value: "718-7" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "cbc" }
+              - column: { name: loinc,           value: "6690-2" }
+              - column: { name: position,        valueNumeric: 1 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "cbc" }
+              - column: { name: loinc,           value: "777-3" }
+              - column: { name: position,        valueNumeric: 2 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "hemoglobin" }
+              - column: { name: name,       value: "Hemoglobin" }
+              - column: { name: loinc,      value: "718-7" }
+              - column: { name: price_azn,  valueNumeric: 5 }
+              - column: { name: sort_order, valueNumeric: 7 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "hemoglobin" }
+              - column: { name: loinc,           value: "718-7" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "tsh" }
+              - column: { name: name,       value: "TSH" }
+              - column: { name: loinc,      value: "3016-3" }
+              - column: { name: price_azn,  valueNumeric: 15 }
+              - column: { name: sort_order, valueNumeric: 8 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "tsh" }
+              - column: { name: loinc,           value: "3016-3" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "ferritin" }
+              - column: { name: name,       value: "Ferritin" }
+              - column: { name: loinc,      value: "2276-4" }
+              - column: { name: price_azn,  valueNumeric: 16 }
+              - column: { name: sort_order, valueNumeric: 9 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "ferritin" }
+              - column: { name: loinc,           value: "2276-4" }
+              - column: { name: position,        valueNumeric: 0 }
+        - insert:
+            tableName: catalog_tests
+            columns:
+              - column: { name: id,         value: "vitd" }
+              - column: { name: name,       value: "Vitamin D (25-OH)" }
+              - column: { name: loinc,      value: "1989-3" }
+              - column: { name: price_azn,  valueNumeric: 35 }
+              - column: { name: sort_order, valueNumeric: 10 }
+        - insert:
+            tableName: catalog_test_components
+            columns:
+              - column: { name: catalog_test_id, value: "vitd" }
+              - column: { name: loinc,           value: "1989-3" }
+              - column: { name: position,        valueNumeric: 0 }
+      rollback:
+        - delete: { tableName: catalog_test_components }
+        - delete: { tableName: catalog_tests }

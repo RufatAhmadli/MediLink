@@ -39,6 +39,14 @@ class InternalApiTest {
     }
 
     @Test
+    void looksUpAPatientByTheNumberOnTheirCard() throws Exception {
+        mvc.perform(get("/internal/patients").param("number", " mdl-1043-7720 "))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value("pt-elshad"));
+        mvc.perform(get("/internal/patients").param("number", "MDL-0000-0000")).andExpect(status().isNotFound());
+    }
+
+    @Test
     void unknownPatientIs404() throws Exception {
         mvc.perform(get("/internal/patients/pt-nope")).andExpect(status().isNotFound());
     }
