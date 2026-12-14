@@ -53,7 +53,7 @@ Every service reads its settings from environment variables, with local defaults
 | `LAB_SIGNING_KEY` | lab | Key that signs lab results; generated per start when empty (local only) |
 | `RECORDS_URL` | lab | Where published results are sent (records-service) |
 | `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
-| `LIQUIBASE_CONTEXTS` | identity | `demo` (default) loads demo data, `prod` skips it |
+| `LIQUIBASE_CONTEXTS` | identity, records | `demo` (default) loads demo data, `prod` skips it |
 
 ## Security in the services
 
@@ -106,3 +106,18 @@ The result is signed (SHA256withRSA over a fixed text form, see `ResultSigner`) 
 is down it retries after 5 s, 10 s, 20 s, … up to every 10 minutes, so no result is lost. Each message carries an
 `X-Event-Id` header, so records can ignore one it already has. Design diagram: `docs/diagrams/lab-service.excalidraw`
 (open it on excalidraw.com).
+
+## Records API
+
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| `GET /api/records/me/timeline` | patient | Their lab results and visit summaries, newest first |
+| `GET /api/records/me/trend?loinc=4548-4` | patient | One value over time across all labs, oldest first |
+| `GET /api/records/patients/{id}/timeline`, `/trend` | doctor | The same for a patient (consent check comes with consent-service) |
+| `POST /api/records/patients/{id}/summaries` | doctor | Write a visit summary: reason, findings, ICD-10 diagnoses, treatment |
+| `POST /internal/lab-results` | private network | lab-service's outbox delivers published results here |
+
+A result keeps lab-service's report id, so a message delivered twice is stored once (201 the first time, 200 after).
+Results published through lab-service are `verified` (signed); the demo history is imported and has no signature.
+With the `demo` context, records loads two years of history for Elshad, seven months for Aysel, and one result each
+for Farid and Gunay, dated relative to the day it is loaded.
