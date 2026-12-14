@@ -1,0 +1,219 @@
+# Demo consents and access log (context "demo"), from the frontend prototype (frontend/src/mock/seed.ts).
+# Elshad's consent for Dr. Hasanova has expired, so the demo can show him sharing his record with her again.
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-demo-consents
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: consents
+            columns:
+              - column: { name: id,                     value: cns-demo-elshad-aliyev }
+              - column: { name: patient_id,             value: pt-elshad }
+              - column: { name: patient_name,           value: "Elshad Mammadov" }
+              - column: { name: doctor_id,              value: pr-aliyev }
+              - column: { name: doctor_name,            value: "Dr. Rauf Aliyev" }
+              - column: { name: doctor_organization_id, value: org-aile }
+              - column: { name: scope,                  value: ALL }
+              - column: { name: starts_at,              valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '9 hours 50 minutes'" }
+              - column: { name: created_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '9 hours 50 minutes'" }
+              - column: { name: updated_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '9 hours 50 minutes'" }
+        - insert:
+            tableName: consents
+            columns:
+              - column: { name: id,                     value: cns-demo-elshad-hasanova }
+              - column: { name: patient_id,             value: pt-elshad }
+              - column: { name: patient_name,           value: "Elshad Mammadov" }
+              - column: { name: doctor_id,              value: pr-hasanova }
+              - column: { name: doctor_name,            value: "Dr. Leyla Hasanova" }
+              - column: { name: doctor_organization_id, value: org-bcc }
+              - column: { name: scope,                  value: ALL }
+              - column: { name: starts_at,              valueComputed: "date_trunc('day', now()) - INTERVAL '282 days' + INTERVAL '19 hours 0 minutes'" }
+              - column: { name: ends_at,                valueComputed: "date_trunc('day', now()) - INTERVAL '268 days' + INTERVAL '23 hours 59 minutes'" }
+              - column: { name: created_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '282 days' + INTERVAL '19 hours 0 minutes'" }
+              - column: { name: updated_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '282 days' + INTERVAL '19 hours 0 minutes'" }
+        - insert:
+            tableName: consents
+            columns:
+              - column: { name: id,                     value: cns-demo-aysel-huseynova }
+              - column: { name: patient_id,             value: pt-aysel }
+              - column: { name: patient_name,           value: "Aysel Karimova" }
+              - column: { name: doctor_id,              value: pr-huseynova }
+              - column: { name: doctor_name,            value: "Dr. Nigar Huseynova" }
+              - column: { name: doctor_organization_id, value: org-sahil }
+              - column: { name: scope,                  value: ALL }
+              - column: { name: starts_at,              valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '9 hours 40 minutes'" }
+              - column: { name: created_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '9 hours 40 minutes'" }
+              - column: { name: updated_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '9 hours 40 minutes'" }
+        - insert:
+            tableName: consents
+            columns:
+              - column: { name: id,                     value: cns-demo-farid-hasanova }
+              - column: { name: patient_id,             value: pt-farid }
+              - column: { name: patient_name,           value: "Farid Novruzov" }
+              - column: { name: doctor_id,              value: pr-hasanova }
+              - column: { name: doctor_name,            value: "Dr. Leyla Hasanova" }
+              - column: { name: doctor_organization_id, value: org-bcc }
+              - column: { name: scope,                  value: LAB_RESULTS }
+              - column: { name: starts_at,              valueComputed: "date_trunc('day', now()) - INTERVAL '46 days' + INTERVAL '20 hours 0 minutes'" }
+              - column: { name: ends_at,                valueComputed: "date_trunc('day', now()) + INTERVAL '10 days' + INTERVAL '23 hours 59 minutes'" }
+              - column: { name: created_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '46 days' + INTERVAL '20 hours 0 minutes'" }
+              - column: { name: updated_at,             valueComputed: "date_trunc('day', now()) - INTERVAL '46 days' + INTERVAL '20 hours 0 minutes'" }
+      rollback:
+        - delete: { tableName: consents, where: "id LIKE 'cns-demo-%'" }
+
+  - changeSet:
+      id: 003-demo-access-events
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-01 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '10 hours 12 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '10 hours 12 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '10 hours 12 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-02 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TREND }
+              - column: { name: detail,          value: "4548-4" }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '486 days' + INTERVAL '11 hours 4 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '486 days' + INTERVAL '11 hours 4 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '486 days' + INTERVAL '11 hours 4 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-03 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 25 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 25 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 25 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-04 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-hasanova }
+              - column: { name: doctor_name,     value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id, value: org-bcc }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-elshad-hasanova }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '10 hours 42 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '10 hours 42 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '10 hours 42 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-05 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '168 days' + INTERVAL '15 hours 44 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '168 days' + INTERVAL '15 hours 44 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '168 days' + INTERVAL '15 hours 44 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-06 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '11 hours 5 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '11 hours 5 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '11 hours 5 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-07 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: doctor_id,       value: pr-aliyev }
+              - column: { name: doctor_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: action,          value: VIEWED_TREND }
+              - column: { name: detail,          value: "4548-4" }
+              - column: { name: consent_id,      value: cns-demo-elshad-aliyev }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '4 days' + INTERVAL '16 hours 20 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '4 days' + INTERVAL '16 hours 20 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '4 days' + INTERVAL '16 hours 20 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-08 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: doctor_id,       value: pr-huseynova }
+              - column: { name: doctor_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-aysel-huseynova }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '10 hours 5 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '10 hours 5 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '10 hours 5 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-09 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: doctor_id,       value: pr-huseynova }
+              - column: { name: doctor_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-aysel-huseynova }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '11 hours 58 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '11 hours 58 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '11 hours 58 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-10 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: doctor_id,       value: pr-huseynova }
+              - column: { name: doctor_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: action,          value: VIEWED_TREND }
+              - column: { name: detail,          value: "2276-4" }
+              - column: { name: consent_id,      value: cns-demo-aysel-huseynova }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '9 hours 33 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '9 hours 33 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '9 hours 33 minutes'" }
+        - insert:
+            tableName: access_events
+            columns:
+              - column: { name: id,              value: acc-demo-11 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: doctor_id,       value: pr-huseynova }
+              - column: { name: doctor_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: action,          value: VIEWED_TIMELINE }
+              - column: { name: consent_id,      value: cns-demo-aysel-huseynova }
+              - column: { name: recorded_at,     valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '10 hours 2 minutes'" }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '10 hours 2 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '10 hours 2 minutes'" }
+      rollback:
+        - delete: { tableName: access_events, where: "id LIKE 'acc-demo-%'" }

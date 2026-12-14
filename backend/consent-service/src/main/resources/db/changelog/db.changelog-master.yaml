@@ -2,3 +2,4 @@
 databaseChangeLog:
   - include: { file: changesets/001-consents-schema.yaml, relativeToChangelogFile: true }
   - include: { file: changesets/002-access-events-schema.yaml, relativeToChangelogFile: true }
+  - include: { file: changesets/003-demo-consents.yaml,      relativeToChangelogFile: true }
