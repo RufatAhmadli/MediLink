@@ -1,7 +1,7 @@
 package az.healthtrail.lab.outbox;
 
 import az.healthtrail.lab.common.LabProperties;
-import az.healthtrail.lab.common.ServiceClients;
+import az.healthtrail.shared.web.ServiceClients;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;

@@ -1,8 +1,8 @@
 package az.healthtrail.lab.patient;
 
-import az.healthtrail.lab.common.ServiceClients;
 import az.healthtrail.shared.security.ServiceSecurityProperties;
 import az.healthtrail.shared.web.NotFoundException;
+import az.healthtrail.shared.web.ServiceClients;
 import java.util.function.Supplier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
