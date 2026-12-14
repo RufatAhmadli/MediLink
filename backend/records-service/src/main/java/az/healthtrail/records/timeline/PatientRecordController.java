@@ -1,5 +1,7 @@
 package az.healthtrail.records.timeline;
 
+import az.healthtrail.records.consent.AccessAction;
+import az.healthtrail.records.consent.ConsentScope;
 import az.healthtrail.shared.security.CurrentUser;
 import jakarta.validation.constraints.NotBlank;
 import java.util.List;
@@ -11,7 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** A doctor reads a patient's record, from every lab and clinic. */
+/**
+ * A doctor reads a patient's record, from every lab and clinic, only with the patient's consent. With a
+ * lab-results-only consent the timeline leaves out other doctors' visit summaries.
+ */
 @RestController
 @RequestMapping("/api/records/patients/{patientId}")
 @RequiredArgsConstructor
@@ -23,14 +28,16 @@ public class PatientRecordController {
 
     @GetMapping("/timeline")
     public List<TimelineItemDto> timeline(@PathVariable String patientId, CurrentUser user) {
-        access.checkDoctorMayRead(user, patientId);
-        return records.timeline(patientId);
+        ConsentScope scope = access.checkDoctorMayRead(user, patientId, AccessAction.VIEWED_TIMELINE, null);
+        return records.timeline(patientId).stream()
+                .filter(item -> scope == ConsentScope.ALL || item.kind() == TimelineItemDto.Kind.LAB_RESULT)
+                .toList();
     }
 
     @GetMapping("/trend")
     public List<TrendPointDto> trend(@PathVariable String patientId, @RequestParam @NotBlank String loinc,
                                      CurrentUser user) {
-        access.checkDoctorMayRead(user, patientId);
+        access.checkDoctorMayRead(user, patientId, AccessAction.VIEWED_TREND, loinc);
         return records.trend(patientId, loinc);
     }
 }

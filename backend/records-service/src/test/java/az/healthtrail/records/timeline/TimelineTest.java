@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import az.healthtrail.records.LabResultMessages;
+import az.healthtrail.records.StubConsent;
 import az.healthtrail.shared.test.PostgresTestcontainer;
 import az.healthtrail.shared.test.TestTokens;
 import org.junit.jupiter.api.BeforeAll;
@@ -17,6 +18,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** A patient's record from two labs and one doctor, seen by the patient and by a doctor. */
@@ -31,8 +34,14 @@ class TimelineTest {
     @Autowired MockMvc mvc;
     @Autowired TestTokens tokens;
 
+    @DynamicPropertySource
+    static void consent(DynamicPropertyRegistry registry) {
+        StubConsent.register(registry);
+    }
+
     @BeforeAll
     void recordWithTwoResultsAndASummary() throws Exception {
+        StubConsent.grant(PATIENT, "pr-hasanova", "ALL");
         deliver(LabResultMessages.message("rep-tl-june", PATIENT).replace("2026-12-14T08:30:00.123Z", "2026-06-01T08:30:00Z"));
         deliver(LabResultMessages.message("rep-tl-sept", PATIENT).replace("2026-12-14T08:30:00.123Z", "2026-09-01T08:30:00Z")
                 .replace("\"lab-nur\"", "\"lab-caspian\"").replace("\"value\":7.2", "\"value\":6.8"));

@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import az.healthtrail.records.StubConsent;
 import az.healthtrail.shared.test.PostgresTestcontainer;
 import az.healthtrail.shared.test.TestTokens;
 import org.junit.jupiter.api.Test;
@@ -16,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** The demo history (changeset 003, context "demo") the pitch starts from. */
@@ -26,6 +29,11 @@ class DemoHistoryTest {
 
     @Autowired MockMvc mvc;
     @Autowired TestTokens tokens;
+
+    @DynamicPropertySource
+    static void consent(DynamicPropertyRegistry registry) {
+        StubConsent.register(registry);
+    }
 
     @Test
     void elshadHasTwoYearsOfResultsFromThreeLabsAndFourVisits() throws Exception {
@@ -48,6 +56,7 @@ class DemoHistoryTest {
 
     @Test
     void creatinineRisesAboveTheRangeInTheLatestResult() throws Exception {
+        StubConsent.grant("pt-elshad", "pr-hasanova", "ALL");
         mvc.perform(get("/api/records/patients/pt-elshad/trend").param("loinc", "2160-0")
                         .header("Authorization", tokens.bearer(tokens.doctor("pr-hasanova", "org-bcc"))))
                 .andExpect(jsonPath("$[-1].value").value(118))
