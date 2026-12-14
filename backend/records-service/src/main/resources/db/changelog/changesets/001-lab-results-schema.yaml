@@ -1,0 +1,67 @@
+# Lab results a patient collected from any lab, received from lab-service's outbox (or loaded as demo history).
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-lab-results
+      author: healthtrail
+      comment: The id is lab-service's report id, so a message that arrives twice is stored once.
+      changes:
+        - createTable:
+            tableName: lab_results
+            columns:
+              - column: { name: id,              type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: patient_id,      type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: lab_id,          type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: performer_id,    type: VARCHAR(40) }
+              - column: { name: performer_name,  type: VARCHAR(200) }
+              - column: { name: test_ids,        type: "TEXT[]",     constraints: { nullable: false } }
+              - column: { name: issued_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: signature,       type: TEXT }
+              - column: { name: signing_key_id,  type: VARCHAR(64) }
+              - column: { name: source_event_id, type: VARCHAR(40) }
+              - column: { name: created_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: ALTER TABLE lab_results ADD CONSTRAINT lab_results_signed_check CHECK ((signature IS NULL) = (signing_key_id IS NULL))
+        - createIndex:
+            tableName: lab_results
+            indexName: lab_results_patient_issued_idx
+            columns:
+              - column: { name: patient_id }
+              - column: { name: issued_at, descending: true }
+      rollback:
+        - dropTable: { tableName: lab_results }
+
+  - changeSet:
+      id: 001-create-result-observations
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: result_observations
+            columns:
+              - column: { name: id, type: VARCHAR(40), constraints: { primaryKey: true } }
+              - column:
+                  name: result_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: result_observations_result_fk, references: lab_results(id) }
+              - column: { name: position,       type: INTEGER,         constraints: { nullable: false } }
+              - column: { name: loinc,          type: VARCHAR(20),     constraints: { nullable: false } }
+              - column: { name: name,           type: VARCHAR(200),    constraints: { nullable: false } }
+              - column: { name: unit,           type: VARCHAR(20),     constraints: { nullable: false } }
+              - column: { name: value,          type: "NUMERIC(12,3)", constraints: { nullable: false } }
+              - column: { name: ref_low,        type: "NUMERIC(12,3)" }
+              - column: { name: ref_high,       type: "NUMERIC(12,3)" }
+              - column: { name: interpretation, type: VARCHAR(8),      constraints: { nullable: false } }
+              - column: { name: created_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - addUniqueConstraint: { tableName: result_observations, columnNames: "result_id, position", constraintName: result_observations_position_key }
+        - sql:
+            sql: ALTER TABLE result_observations ADD CONSTRAINT result_observations_interpretation_check CHECK (interpretation IN ('LOW', 'NORMAL', 'HIGH'))
+        # Trend charts read one analyte of one patient across all labs.
+        - createIndex:
+            tableName: result_observations
+            indexName: result_observations_loinc_idx
+            columns:
+              - column: { name: loinc }
+      rollback:
+        - dropTable: { tableName: result_observations }
