@@ -51,7 +51,14 @@ Project → Settings → Build and Deployment → **Root Directory**: `frontend`
    records-service also needs:
 
    ```
-   LIQUIBASE_CONTEXTS=demo   # loads the demo medical history; use prod to skip it
+   CONSENT_URL=http://consent-service.railway.internal:8080   # doctors' reads are checked and logged here
+   LIQUIBASE_CONTEXTS=demo                                   # loads the demo medical history; use prod to skip it
+   ```
+
+   consent-service also needs:
+
+   ```
+   LIQUIBASE_CONTEXTS=demo   # loads demo consents and access log; use prod to skip them
    ```
 
    lab-service also needs:

@@ -53,7 +53,8 @@ Every service reads its settings from environment variables, with local defaults
 | `LAB_SIGNING_KEY` | lab | Key that signs lab results; generated per start when empty (local only) |
 | `RECORDS_URL` | lab | Where published results are sent (records-service) |
 | `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
-| `LIQUIBASE_CONTEXTS` | identity, records | `demo` (default) loads demo data, `prod` skips it |
+| `LIQUIBASE_CONTEXTS` | identity, records, consent | `demo` (default) loads demo data, `prod` skips it |
+| `CONSENT_URL` | records | Where doctors' reads are checked and logged (consent-service) |
 
 ## Security in the services
 
@@ -113,7 +114,7 @@ is down it retries after 5 s, 10 s, 20 s, … up to every 10 minutes, so no resu
 | --- | --- | --- |
 | `GET /api/records/me/timeline` | patient | Their lab results and visit summaries, newest first |
 | `GET /api/records/me/trend?loinc=4548-4` | patient | One value over time across all labs, oldest first |
-| `GET /api/records/patients/{id}/timeline`, `/trend` | doctor | The same for a patient (consent check comes with consent-service) |
+| `GET /api/records/patients/{id}/timeline`, `/trend` | doctor | The same for a patient who shared their record with them |
 | `POST /api/records/patients/{id}/summaries` | doctor | Write a visit summary: reason, findings, ICD-10 diagnoses, treatment |
 | `POST /internal/lab-results` | private network | lab-service's outbox delivers published results here |
 
@@ -121,3 +122,19 @@ A result keeps lab-service's report id, so a message delivered twice is stored o
 Results published through lab-service are `verified` (signed); the demo history is imported and has no signature.
 With the `demo` context, records loads two years of history for Elshad, seven months for Aysel, and one result each
 for Farid and Gunay, dated relative to the day it is loaded.
+
+## Consent API
+
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| `POST /api/consents` | patient | Share with a doctor: `{doctorId, scope: ALL or LAB_RESULTS, days}`; no `days` = until revoked |
+| `GET /api/consents` | patient | Everything they shared, with status `ACTIVE`, `EXPIRED` or `REVOKED` |
+| `DELETE /api/consents/{id}` | patient | Revoke: the doctor's next read is refused |
+| `GET /api/consents/shared-with-me` | doctor | Patients whose record they may read now |
+| `GET /api/access-log` | patient | Every read of their record: doctor, clinic, what and when |
+| `POST /internal/access-checks` | private network | records-service asks before each doctor read; allowed reads are logged |
+
+records-service asks consent-service before every doctor read. Without an active consent the doctor gets 403; with a
+`LAB_RESULTS` consent the timeline leaves out visit summaries; if consent-service can't be reached, nothing is shown
+(503). Sharing again with the same doctor replaces the earlier consent. Demo data: Elshad shares with Dr. Aliyev, and
+his consent for Dr. Hasanova has expired, so the demo shows him sharing with her again.
