@@ -1,0 +1,34 @@
+# The patient's access log (FHIR AuditEvent): every time a doctor read their record, under which consent.
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-create-access-events
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: access_events
+            columns:
+              - column: { name: id,              type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: patient_id,      type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: doctor_id,       type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: doctor_name,     type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: organization_id, type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: action,          type: VARCHAR(30),  constraints: { nullable: false } }
+              - column: { name: detail,          type: VARCHAR(40) }
+              - column:
+                  name: consent_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: access_events_consent_fk, references: consents(id) }
+              - column: { name: recorded_at,     type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: created_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: ALTER TABLE access_events ADD CONSTRAINT access_events_action_check CHECK (action IN ('VIEWED_TIMELINE', 'VIEWED_TREND'))
+        - createIndex:
+            tableName: access_events
+            indexName: access_events_patient_recorded_idx
+            columns:
+              - column: { name: patient_id }
+              - column: { name: recorded_at, descending: true }
+      rollback:
+        - dropTable: { tableName: access_events }

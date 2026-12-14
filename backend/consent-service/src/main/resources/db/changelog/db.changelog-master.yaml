@@ -1,3 +1,4 @@
 # Liquibase changelog: include each change file in order. Never edit a change file that has already run.
 databaseChangeLog:
   - include: { file: changesets/001-consents-schema.yaml, relativeToChangelogFile: true }
+  - include: { file: changesets/002-access-events-schema.yaml, relativeToChangelogFile: true }
