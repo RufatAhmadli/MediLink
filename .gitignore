@@ -10,3 +10,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Local git worktrees (Claude Code)
+.claude/worktrees/
