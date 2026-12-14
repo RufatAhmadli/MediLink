@@ -1,0 +1,44 @@
+# What a doctor writes after a visit (FHIR Composition): reason, findings, diagnoses (ICD-10), treatment, follow-up.
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-create-visit-summaries
+      author: healthtrail
+      comment: Author name and clinic are copied in, so the patient's timeline needs no calls to identity-service.
+      changes:
+        - createTable:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              type: VARCHAR(40),   constraints: { primaryKey: true } }
+              - column: { name: patient_id,      type: VARCHAR(40),   constraints: { nullable: false } }
+              - column: { name: author_id,       type: VARCHAR(40),   constraints: { nullable: false } }
+              - column: { name: author_name,     type: VARCHAR(200),  constraints: { nullable: false } }
+              - column: { name: organization_id, type: VARCHAR(40),   constraints: { nullable: false } }
+              - column: { name: written_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: reason,          type: VARCHAR(1000), constraints: { nullable: false } }
+              - column: { name: findings,        type: VARCHAR(4000), constraints: { nullable: false } }
+              - column: { name: treatment,       type: VARCHAR(2000) }
+              - column: { name: recommendations, type: VARCHAR(2000) }
+              - column: { name: follow_up,       type: VARCHAR(1000) }
+              - column: { name: created_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,      type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createIndex:
+            tableName: visit_summaries
+            indexName: visit_summaries_patient_written_idx
+            columns:
+              - column: { name: patient_id }
+              - column: { name: written_at, descending: true }
+        - createTable:
+            tableName: summary_diagnoses
+            columns:
+              - column:
+                  name: summary_id
+                  type: VARCHAR(40)
+                  constraints: { nullable: false, foreignKeyName: summary_diagnoses_summary_fk, references: visit_summaries(id) }
+              - column: { name: position, type: INTEGER,      constraints: { nullable: false } }
+              - column: { name: code,     type: VARCHAR(10),  constraints: { nullable: false } }
+              - column: { name: name,     type: VARCHAR(200), constraints: { nullable: false } }
+        - addPrimaryKey: { tableName: summary_diagnoses, columnNames: "summary_id, position", constraintName: summary_diagnoses_pk }
+      rollback:
+        - dropTable: { tableName: summary_diagnoses }
+        - dropTable: { tableName: visit_summaries }
