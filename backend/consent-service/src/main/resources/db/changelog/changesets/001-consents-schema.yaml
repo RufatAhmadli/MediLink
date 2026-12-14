@@ -1,0 +1,43 @@
+# A patient's permission for one doctor to read their record (FHIR Consent).
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-consents
+      author: healthtrail
+      comment: >
+        Names are copied in at sharing time so lists need no calls to identity-service. Status is not stored:
+        a consent is active from starts_at until ends_at (null = until revoked), unless revoked_at is set.
+      changes:
+        - createTable:
+            tableName: consents
+            columns:
+              - column: { name: id,                     type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: patient_id,             type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: patient_name,           type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: doctor_id,              type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: doctor_name,            type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: doctor_organization_id, type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: scope,                  type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: starts_at,              type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: ends_at,                type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: revoked_at,             type: TIMESTAMP WITH TIME ZONE }
+              - column: { name: created_at,             type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,             type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE consents
+                ADD CONSTRAINT consents_scope_check CHECK (scope IN ('ALL', 'LAB_RESULTS')),
+                ADD CONSTRAINT consents_period_check CHECK (ends_at IS NULL OR ends_at > starts_at)
+        - createIndex:
+            tableName: consents
+            indexName: consents_patient_idx
+            columns:
+              - column: { name: patient_id }
+        - createIndex:
+            tableName: consents
+            indexName: consents_doctor_patient_idx
+            columns:
+              - column: { name: doctor_id }
+              - column: { name: patient_id }
+      rollback:
+        - dropTable: { tableName: consents }
