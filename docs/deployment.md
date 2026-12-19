@@ -48,6 +48,12 @@ Project → Settings → Build and Deployment → **Root Directory**: `frontend`
    LIQUIBASE_CONTEXTS=demo                         # loads demo data; use prod to skip it
    ```
 
+   records-service also needs:
+
+   ```
+   LIQUIBASE_CONTEXTS=demo   # loads the demo medical history; use prod to skip it
+   ```
+
    lab-service also needs:
 
    ```

@@ -88,7 +88,8 @@ class OutboxRelayTest {
         assertThat(event(reportId)).as("not retried before its time").containsEntry("attempts", 1);
 
         StubServices.recordsStatus = 200;
-        jdbc.update("UPDATE outbox_events SET next_attempt_at = now() WHERE aggregate_id = ?", reportId);
+        // An hour back: the database's clock (Docker) can run slightly ahead of the service's.
+        jdbc.update("UPDATE outbox_events SET next_attempt_at = now() - INTERVAL '1 hour' WHERE aggregate_id = ?", reportId);
         relay.sendDue();
 
         assertThat(event(reportId)).containsEntry("status", "SENT").containsEntry("attempts", 2);

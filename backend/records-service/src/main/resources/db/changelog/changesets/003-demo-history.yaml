@@ -1,0 +1,1472 @@
+# Demo medical history (context "demo"), from the frontend prototype (frontend/src/mock/seed.ts).
+# Dates are relative to the day it is loaded, so the history always looks recent. Imported history has no
+# lab signature: only results published through lab-service are signed.
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-demo-lab-history
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-01 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-merkez }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-01-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-01" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 8.6 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-01-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-01" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 9.8 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-01-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-01" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 6.4 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-01-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-01" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 92 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '705 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-02 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-02-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-02" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 8.2 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-02-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-02" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 9.1 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-02-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-02" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 6.2 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-02-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-02" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 95 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '598 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-03 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-03-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-03" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 7.7 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-03-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-03" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 8.4 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-03-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-03" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.9 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-03-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-03" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 97 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '490 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-04 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-merkez }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-04-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-04" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 7.4 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-04-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-04" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 7.9 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-04-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-04" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.6 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-04-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-04" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 101 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '385 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-05 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-05-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-05" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 7.1 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-05-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-05" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 7.4 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-05-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-05" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.3 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-05-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-05" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 104 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '280 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-06 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-06-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-06" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 6.9 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-06-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-06" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 7.0 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-06-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-06" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.1 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-06-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-06" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 109 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '172 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-07 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-merkez }
+              - column: { name: test_ids,   valueComputed: "ARRAY['hba1c', 'glucose', 'cholesterol', 'creatinine']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-07-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-07" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "4548-4" }
+              - column: { name: name, value: "HbA1c (glycated hemoglobin)" }
+              - column: { name: unit, value: "%" }
+              - column: { name: value, valueNumeric: 7.2 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 5.6 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-07-2" }
+              - column: { name: result_id, value: "rep-hist-elshad-07" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 7.6 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-07-3" }
+              - column: { name: result_id, value: "rep-hist-elshad-07" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.0 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-07-4" }
+              - column: { name: result_id, value: "rep-hist-elshad-07" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2160-0" }
+              - column: { name: name, value: "Creatinine" }
+              - column: { name: unit, value: "µmol/L" }
+              - column: { name: value, valueNumeric: 118 }
+              - column: { name: ref_low, valueNumeric: 62 }
+              - column: { name: ref_high, valueNumeric: 115 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '64 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-elshad-08 }
+              - column: { name: patient_id, value: pt-elshad }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['glucose']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '19 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '19 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '19 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-elshad-08-1" }
+              - column: { name: result_id, value: "rep-hist-elshad-08" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 7.2 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '19 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '19 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-01 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 128 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 7.4 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 262 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.6 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 2.10 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-01-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-01" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 42 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '205 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-02 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 124 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 8.1 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 248 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.8 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 1.85 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-02-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-02" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 31 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '170 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-03 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 119 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 8.9 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 239 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.7 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 1.62 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-03-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-03" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 22 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '130 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-04 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 115 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 9.3 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 231 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 5.0 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 1.70 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-04-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-04" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 14 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '95 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-05 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 111 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 9.8 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 224 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.9 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 1.95 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-05-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-05" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 11 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-aysel-06 }
+              - column: { name: patient_id, value: pt-aysel }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc', 'glucose', 'tsh', 'ferritin']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-1" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 116 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "LOW" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-2" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 9.1 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-3" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 236 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-4" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 3 }
+              - column: { name: loinc, value: "2345-7" }
+              - column: { name: name, value: "Glucose, fasting" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.8 }
+              - column: { name: ref_low, valueNumeric: 3.9 }
+              - column: { name: ref_high, valueNumeric: 5.5 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-5" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 4 }
+              - column: { name: loinc, value: "3016-3" }
+              - column: { name: name, value: "TSH (thyroid-stimulating hormone)" }
+              - column: { name: unit, value: "mIU/L" }
+              - column: { name: value, valueNumeric: 1.80 }
+              - column: { name: ref_low, valueNumeric: 0.4 }
+              - column: { name: ref_high, valueNumeric: 4.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-aysel-06-6" }
+              - column: { name: result_id, value: "rep-hist-aysel-06" }
+              - column: { name: position, valueNumeric: 5 }
+              - column: { name: loinc, value: "2276-4" }
+              - column: { name: name, value: "Ferritin" }
+              - column: { name: unit, value: "ng/mL" }
+              - column: { name: value, valueNumeric: 19 }
+              - column: { name: ref_low, valueNumeric: 15 }
+              - column: { name: ref_high, valueNumeric: 150 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '25 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-farid-01 }
+              - column: { name: patient_id, value: pt-farid }
+              - column: { name: lab_id,     value: lab-caspian }
+              - column: { name: test_ids,   valueComputed: "ARRAY['lipid']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-farid-01-1" }
+              - column: { name: result_id, value: "rep-hist-farid-01" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "2093-3" }
+              - column: { name: name, value: "Total cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 6.1 }
+              - column: { name: ref_high, valueNumeric: 5.2 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-farid-01-2" }
+              - column: { name: result_id, value: "rep-hist-farid-01" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "2089-1" }
+              - column: { name: name, value: "LDL cholesterol" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 3.0 }
+              - column: { name: interpretation, value: "HIGH" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-farid-01-3" }
+              - column: { name: result_id, value: "rep-hist-farid-01" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "2571-8" }
+              - column: { name: name, value: "Triglycerides" }
+              - column: { name: unit, value: "mmol/L" }
+              - column: { name: value, valueNumeric: 1.6 }
+              - column: { name: ref_high, valueNumeric: 1.7 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '38 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: lab_results
+            columns:
+              - column: { name: id,         value: rep-hist-gunay-01 }
+              - column: { name: patient_id, value: pt-gunay }
+              - column: { name: lab_id,     value: lab-nur }
+              - column: { name: test_ids,   valueComputed: "ARRAY['cbc']" }
+              - column: { name: issued_at,  valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-gunay-01-1" }
+              - column: { name: result_id, value: "rep-hist-gunay-01" }
+              - column: { name: position, valueNumeric: 0 }
+              - column: { name: loinc, value: "718-7" }
+              - column: { name: name, value: "Hemoglobin" }
+              - column: { name: unit, value: "g/L" }
+              - column: { name: value, valueNumeric: 131 }
+              - column: { name: ref_low, valueNumeric: 120 }
+              - column: { name: ref_high, valueNumeric: 160 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-gunay-01-2" }
+              - column: { name: result_id, value: "rep-hist-gunay-01" }
+              - column: { name: position, valueNumeric: 1 }
+              - column: { name: loinc, value: "6690-2" }
+              - column: { name: name, value: "White blood cells" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 6.2 }
+              - column: { name: ref_low, valueNumeric: 4.0 }
+              - column: { name: ref_high, valueNumeric: 10.0 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+        - insert:
+            tableName: result_observations
+            columns:
+              - column: { name: id, value: "obs-hist-gunay-01-3" }
+              - column: { name: result_id, value: "rep-hist-gunay-01" }
+              - column: { name: position, valueNumeric: 2 }
+              - column: { name: loinc, value: "777-3" }
+              - column: { name: name, value: "Platelets" }
+              - column: { name: unit, value: "10⁹/L" }
+              - column: { name: value, valueNumeric: 281 }
+              - column: { name: ref_low, valueNumeric: 150 }
+              - column: { name: ref_high, valueNumeric: 400 }
+              - column: { name: interpretation, value: "NORMAL" }
+              - column: { name: created_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+              - column: { name: updated_at, valueComputed: "date_trunc('day', now()) - INTERVAL '33 days' + INTERVAL '16 hours 10 minutes'" }
+      rollback:
+        - delete: { tableName: result_observations, where: "result_id LIKE 'rep-hist-%'" }
+        - delete: { tableName: lab_results, where: "id LIKE 'rep-hist-%'" }
+
+  - changeSet:
+      id: 003-demo-visit-summaries
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-elshad-1 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: author_id,       value: pr-aliyev }
+              - column: { name: author_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Referred for poorly controlled blood sugar. Thirst and fatigue for several months." }
+              - column: { name: findings,        value: "HbA1c 8.6% (Mərkəz Lab), fasting glucose 9.8 mmol/L. BMI 31. No signs of retinopathy reported." }
+              - column: { name: treatment,       value: "Metformin 500 mg twice daily, titrate to 1000 mg twice daily over 4 weeks." }
+              - column: { name: recommendations, value: "Reduce refined carbohydrates, 30 minutes of walking daily. Home glucose diary." }
+              - column: { name: follow_up,       value: "Repeat HbA1c, glucose and creatinine in 3 months." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '700 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-1 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: E11 }
+              - column: { name: name,       value: "Type 2 diabetes mellitus" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-1 }
+              - column: { name: position,   valueNumeric: 1 }
+              - column: { name: code,       value: E78 }
+              - column: { name: name,       value: "Hyperlipidemia" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-elshad-2 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: author_id,       value: pr-aliyev }
+              - column: { name: author_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Routine diabetes follow-up." }
+              - column: { name: findings,        value: "HbA1c improved to 7.4%. Cholesterol 5.6 mmol/L. Creatinine 101 µmol/L, within range." }
+              - column: { name: treatment,       value: "Continue metformin 1000 mg twice daily." }
+              - column: { name: recommendations, value: "Keep diet changes. Blood pressure readings at home are high — see a cardiologist." }
+              - column: { name: follow_up,       value: "Labs in 3 months; cardiology consultation." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '383 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-2 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: E11 }
+              - column: { name: name,       value: "Type 2 diabetes mellitus" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-elshad-3 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: author_id,       value: pr-hasanova }
+              - column: { name: author_name,     value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id, value: org-bcc }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Elevated home blood pressure readings and occasional morning headaches." }
+              - column: { name: findings,        value: "BP 152/94 mmHg, pulse 78. ECG: sinus rhythm, no ischemic changes. Recent lipid profile borderline." }
+              - column: { name: treatment,       value: "Amlodipine 5 mg once daily." }
+              - column: { name: recommendations, value: "Low-salt diet, home blood pressure diary twice a day for 2 weeks." }
+              - column: { name: follow_up,       value: "Cardiology review in 6 months, sooner if BP stays above 140/90." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '275 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-3 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: I10 }
+              - column: { name: name,       value: "Essential (primary) hypertension" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-elshad-4 }
+              - column: { name: patient_id,      value: pt-elshad }
+              - column: { name: author_id,       value: pr-aliyev }
+              - column: { name: author_name,     value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id, value: org-aile }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Diabetes follow-up; new lab results." }
+              - column: { name: findings,        value: "HbA1c 7.2% (Mərkəz Lab), slightly up from 6.9%. Creatinine 118 µmol/L — just above range, rising trend over two years." }
+              - column: { name: treatment,       value: "Continue metformin; dose kept under review given creatinine trend. Continue amlodipine." }
+              - column: { name: recommendations, value: "Recheck HbA1c and glucose. Discuss kidney protection with cardiologist." }
+              - column: { name: follow_up,       value: "HbA1c and glucose before next visit (order sent)." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '60 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-4 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: E11 }
+              - column: { name: name,       value: "Type 2 diabetes mellitus" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-elshad-4 }
+              - column: { name: position,   valueNumeric: 1 }
+              - column: { name: code,       value: I10 }
+              - column: { name: name,       value: "Essential (primary) hypertension" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-aysel-1 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: author_id,       value: pr-huseynova }
+              - column: { name: author_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "First antenatal visit, approx. 6 weeks of pregnancy." }
+              - column: { name: findings,        value: "Viable intrauterine pregnancy. BP 112/70. Hemoglobin 128 g/L, TSH 2.10 mIU/L." }
+              - column: { name: treatment,       value: "Folic acid 400 µg daily." }
+              - column: { name: recommendations, value: "Balanced diet, avoid alcohol and raw fish. Light exercise is fine." }
+              - column: { name: follow_up,       value: "Antenatal visit and blood work in 5–6 weeks." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '208 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-1 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: Z34 }
+              - column: { name: name,       value: "Supervision of normal pregnancy" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-aysel-2 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: author_id,       value: pr-huseynova }
+              - column: { name: author_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Second-trimester ultrasound and routine check." }
+              - column: { name: findings,        value: "Normal fetal growth for gestational age. Ferritin 22 ng/mL, falling." }
+              - column: { name: treatment,       value: "Continue folic acid." }
+              - column: { name: recommendations, value: "Iron-rich foods (red meat, lentils, spinach)." }
+              - column: { name: follow_up,       value: "Recheck hemoglobin and ferritin in 5 weeks." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '128 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-2 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: Z34 }
+              - column: { name: name,       value: "Supervision of normal pregnancy" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-aysel-3 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: author_id,       value: pr-huseynova }
+              - column: { name: author_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Antenatal visit; tiredness." }
+              - column: { name: findings,        value: "Hemoglobin 111 g/L (low), ferritin 11 ng/mL (low). Glucose normal." }
+              - column: { name: treatment,       value: "Ferrous sulfate 100 mg elemental iron daily with vitamin C." }
+              - column: { name: recommendations, value: "Take iron away from tea and dairy. Report constipation or nausea." }
+              - column: { name: follow_up,       value: "CBC and ferritin in 4–5 weeks." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '57 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-3 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: Z34 }
+              - column: { name: name,       value: "Supervision of normal pregnancy" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-3 }
+              - column: { name: position,   valueNumeric: 1 }
+              - column: { name: code,       value: D50 }
+              - column: { name: name,       value: "Iron deficiency anemia" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-aysel-4 }
+              - column: { name: patient_id,      value: pt-aysel }
+              - column: { name: author_id,       value: pr-huseynova }
+              - column: { name: author_name,     value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id, value: org-sahil }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Antenatal visit, approx. 32 weeks." }
+              - column: { name: findings,        value: "Hemoglobin recovering to 116 g/L, ferritin 19 ng/mL. BP 118/74. Fetal movements normal." }
+              - column: { name: treatment,       value: "Continue iron supplement." }
+              - column: { name: recommendations, value: "Birth plan discussion at next visit." }
+              - column: { name: follow_up,       value: "Antenatal check with CTG at 36 weeks." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '22 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-4 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: Z34 }
+              - column: { name: name,       value: "Supervision of normal pregnancy" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-aysel-4 }
+              - column: { name: position,   valueNumeric: 1 }
+              - column: { name: code,       value: D50 }
+              - column: { name: name,       value: "Iron deficiency anemia" }
+        - insert:
+            tableName: visit_summaries
+            columns:
+              - column: { name: id,              value: vs-hist-farid-1 }
+              - column: { name: patient_id,      value: pt-farid }
+              - column: { name: author_id,       value: pr-hasanova }
+              - column: { name: author_name,     value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id, value: org-bcc }
+              - column: { name: written_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '44 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: reason,          value: "Chest discomfort when climbing stairs, 3 weeks." }
+              - column: { name: findings,        value: "BP 134/86. ECG without acute changes. Smoker, 10 cigarettes/day." }
+              - column: { name: treatment,       value: "No medication started. Lipid panel ordered." }
+              - column: { name: recommendations, value: "Stop smoking; stress echocardiography if symptoms persist." }
+              - column: { name: follow_up,       value: "Review results in 6 weeks." }
+              - column: { name: created_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '44 days' + INTERVAL '12 hours 0 minutes'" }
+              - column: { name: updated_at,      valueComputed: "date_trunc('day', now()) - INTERVAL '44 days' + INTERVAL '12 hours 0 minutes'" }
+        - insert:
+            tableName: summary_diagnoses
+            columns:
+              - column: { name: summary_id, value: vs-hist-farid-1 }
+              - column: { name: position,   valueNumeric: 0 }
+              - column: { name: code,       value: R07 }
+              - column: { name: name,       value: "Pain in throat and chest" }
+      rollback:
+        - delete: { tableName: summary_diagnoses, where: "summary_id LIKE 'vs-hist-%'" }
+        - delete: { tableName: visit_summaries, where: "id LIKE 'vs-hist-%'" }
