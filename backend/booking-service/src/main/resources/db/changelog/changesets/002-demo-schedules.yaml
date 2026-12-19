@@ -1,0 +1,381 @@
+# The demo doctors' working hours and visit types (context "demo"), from the frontend prototype
+# (frontend/src/mock/directory.ts). Hours are local time in each doctor's time zone; day_of_week 1 = Monday.
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-demo-schedules
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: time_zone,         value: Asia/Baku }
+              - column: { name: created_at,        valueComputed: now() }
+              - column: { name: updated_at,        valueComputed: now() }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 1 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "17:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 2 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "17:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 3 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "17:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 4 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "17:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 5 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "17:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-hasanova }
+              - column: { name: day_of_week, valueNumeric: 6 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "14:00:00" }
+        - insert:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                value: pr-aliyev }
+              - column: { name: practitioner_name, value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id,   value: org-aile }
+              - column: { name: time_zone,         value: Asia/Baku }
+              - column: { name: created_at,        valueComputed: now() }
+              - column: { name: updated_at,        valueComputed: now() }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-aliyev }
+              - column: { name: day_of_week, valueNumeric: 1 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "18:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-aliyev }
+              - column: { name: day_of_week, valueNumeric: 2 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "18:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-aliyev }
+              - column: { name: day_of_week, valueNumeric: 3 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "18:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-aliyev }
+              - column: { name: day_of_week, valueNumeric: 4 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "18:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-aliyev }
+              - column: { name: day_of_week, valueNumeric: 5 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "18:00:00" }
+        - insert:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                value: pr-huseynova }
+              - column: { name: practitioner_name, value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id,   value: org-sahil }
+              - column: { name: time_zone,         value: Asia/Baku }
+              - column: { name: created_at,        valueComputed: now() }
+              - column: { name: updated_at,        valueComputed: now() }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 1 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "16:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 2 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "16:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 3 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "16:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 4 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "16:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 5 }
+              - column: { name: opens_at,    value: "09:00:00" }
+              - column: { name: closes_at,   value: "16:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-huseynova }
+              - column: { name: day_of_week, valueNumeric: 6 }
+              - column: { name: opens_at,    value: "10:00:00" }
+              - column: { name: closes_at,   value: "13:00:00" }
+        - insert:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                value: pr-ismayilov }
+              - column: { name: practitioner_name, value: "Dr. Kamran Ismayilov" }
+              - column: { name: organization_id,   value: org-genclik }
+              - column: { name: time_zone,         value: Asia/Baku }
+              - column: { name: created_at,        valueComputed: now() }
+              - column: { name: updated_at,        valueComputed: now() }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-ismayilov }
+              - column: { name: day_of_week, valueNumeric: 1 }
+              - column: { name: opens_at,    value: "08:30:00" }
+              - column: { name: closes_at,   value: "15:30:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-ismayilov }
+              - column: { name: day_of_week, valueNumeric: 2 }
+              - column: { name: opens_at,    value: "08:30:00" }
+              - column: { name: closes_at,   value: "15:30:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-ismayilov }
+              - column: { name: day_of_week, valueNumeric: 3 }
+              - column: { name: opens_at,    value: "08:30:00" }
+              - column: { name: closes_at,   value: "15:30:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-ismayilov }
+              - column: { name: day_of_week, valueNumeric: 4 }
+              - column: { name: opens_at,    value: "08:30:00" }
+              - column: { name: closes_at,   value: "15:30:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-ismayilov }
+              - column: { name: day_of_week, valueNumeric: 5 }
+              - column: { name: opens_at,    value: "08:30:00" }
+              - column: { name: closes_at,   value: "15:30:00" }
+        - insert:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                value: pr-mahmudov }
+              - column: { name: practitioner_name, value: "Dr. Tural Mahmudov" }
+              - column: { name: organization_id,   value: org-aile }
+              - column: { name: time_zone,         value: Asia/Baku }
+              - column: { name: created_at,        valueComputed: now() }
+              - column: { name: updated_at,        valueComputed: now() }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-mahmudov }
+              - column: { name: day_of_week, valueNumeric: 1 }
+              - column: { name: opens_at,    value: "11:00:00" }
+              - column: { name: closes_at,   value: "19:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-mahmudov }
+              - column: { name: day_of_week, valueNumeric: 2 }
+              - column: { name: opens_at,    value: "11:00:00" }
+              - column: { name: closes_at,   value: "19:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-mahmudov }
+              - column: { name: day_of_week, valueNumeric: 3 }
+              - column: { name: opens_at,    value: "11:00:00" }
+              - column: { name: closes_at,   value: "19:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-mahmudov }
+              - column: { name: day_of_week, valueNumeric: 4 }
+              - column: { name: opens_at,    value: "11:00:00" }
+              - column: { name: closes_at,   value: "19:00:00" }
+        - insert:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, value: pr-mahmudov }
+              - column: { name: day_of_week, valueNumeric: 5 }
+              - column: { name: opens_at,    value: "11:00:00" }
+              - column: { name: closes_at,   value: "19:00:00" }
+
+  - changeSet:
+      id: 002-demo-visit-types
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-has-consult }
+              - column: { name: practitioner_id,  value: pr-hasanova }
+              - column: { name: name,             value: "Cardiology consultation" }
+              - column: { name: duration_minutes, valueNumeric: 30 }
+              - column: { name: price_azn,        valueNumeric: 60 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-has-ecg }
+              - column: { name: practitioner_id,  value: pr-hasanova }
+              - column: { name: name,             value: "ECG + consultation" }
+              - column: { name: duration_minutes, valueNumeric: 45 }
+              - column: { name: price_azn,        valueNumeric: 80 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-has-echo }
+              - column: { name: practitioner_id,  value: pr-hasanova }
+              - column: { name: name,             value: "Extended consultation with echocardiography" }
+              - column: { name: duration_minutes, valueNumeric: 60 }
+              - column: { name: price_azn,        valueNumeric: 140 }
+              - column: { name: booking_mode,     value: REQUEST }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-ali-consult }
+              - column: { name: practitioner_id,  value: pr-aliyev }
+              - column: { name: name,             value: "Endocrinology consultation" }
+              - column: { name: duration_minutes, valueNumeric: 30 }
+              - column: { name: price_azn,        valueNumeric: 50 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-ali-followup }
+              - column: { name: practitioner_id,  value: pr-aliyev }
+              - column: { name: name,             value: "Diabetes follow-up" }
+              - column: { name: duration_minutes, valueNumeric: 20 }
+              - column: { name: price_azn,        valueNumeric: 35 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-ali-first }
+              - column: { name: practitioner_id,  value: pr-aliyev }
+              - column: { name: name,             value: "First visit — full assessment" }
+              - column: { name: duration_minutes, valueNumeric: 60 }
+              - column: { name: price_azn,        valueNumeric: 90 }
+              - column: { name: booking_mode,     value: REQUEST }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-hus-antenatal }
+              - column: { name: practitioner_id,  value: pr-huseynova }
+              - column: { name: name,             value: "Antenatal visit" }
+              - column: { name: duration_minutes, valueNumeric: 30 }
+              - column: { name: price_azn,        valueNumeric: 55 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-hus-us }
+              - column: { name: practitioner_id,  value: pr-huseynova }
+              - column: { name: name,             value: "Pregnancy ultrasound" }
+              - column: { name: duration_minutes, valueNumeric: 40 }
+              - column: { name: price_azn,        valueNumeric: 70 }
+              - column: { name: booking_mode,     value: REQUEST }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-hus-consult }
+              - column: { name: practitioner_id,  value: pr-huseynova }
+              - column: { name: name,             value: "Gynecology consultation" }
+              - column: { name: duration_minutes, valueNumeric: 30 }
+              - column: { name: price_azn,        valueNumeric: 50 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-ism-consult }
+              - column: { name: practitioner_id,  value: pr-ismayilov }
+              - column: { name: name,             value: "GP consultation" }
+              - column: { name: duration_minutes, valueNumeric: 20 }
+              - column: { name: price_azn,        valueNumeric: 30 }
+              - column: { name: booking_mode,     value: INSTANT }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
+        - insert:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               value: vt-mah-consult }
+              - column: { name: practitioner_id,  value: pr-mahmudov }
+              - column: { name: name,             value: "Neurology consultation" }
+              - column: { name: duration_minutes, valueNumeric: 40 }
+              - column: { name: price_azn,        valueNumeric: 70 }
+              - column: { name: booking_mode,     value: REQUEST }
+              - column: { name: active,           valueBoolean: true }
+              - column: { name: created_at,       valueComputed: now() }
+              - column: { name: updated_at,       valueComputed: now() }
