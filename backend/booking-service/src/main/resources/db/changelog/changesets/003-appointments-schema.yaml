@@ -1,0 +1,46 @@
+# Booked and requested visits (FHIR Appointment).
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-create-appointments
+      author: healthtrail
+      comment: >
+        Names, the visit's name and its price are copied in at booking time, so lists need no other calls and a later
+        price change does not rewrite past bookings. PENDING and BOOKED appointments hold their time.
+      changes:
+        - createTable:
+            tableName: appointments
+            columns:
+              - column: { name: id,                type: VARCHAR(40),    constraints: { primaryKey: true } }
+              - column: { name: patient_id,        type: VARCHAR(40),    constraints: { nullable: false } }
+              - column: { name: patient_name,      type: VARCHAR(200),   constraints: { nullable: false } }
+              - column: { name: practitioner_id,   type: VARCHAR(40),    constraints: { nullable: false, foreignKeyName: appointments_schedule_fk, references: practitioner_schedules(id) } }
+              - column: { name: practitioner_name, type: VARCHAR(200),   constraints: { nullable: false } }
+              - column: { name: organization_id,   type: VARCHAR(40),    constraints: { nullable: false } }
+              - column: { name: visit_type_id,     type: VARCHAR(40),    constraints: { nullable: false, foreignKeyName: appointments_visit_type_fk, references: visit_types(id) } }
+              - column: { name: visit_type_name,   type: VARCHAR(200),   constraints: { nullable: false } }
+              - column: { name: price_azn,         type: "NUMERIC(8,2)", constraints: { nullable: false } }
+              - column: { name: starts_at,         type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: ends_at,           type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: status,            type: VARCHAR(16),    constraints: { nullable: false } }
+              - column: { name: created_at,        type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,        type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE appointments
+                ADD CONSTRAINT appointments_status_check
+                  CHECK (status IN ('PENDING', 'BOOKED', 'DECLINED', 'CANCELLED', 'FULFILLED')),
+                ADD CONSTRAINT appointments_period_check CHECK (ends_at > starts_at)
+        - createIndex:
+            tableName: appointments
+            indexName: appointments_practitioner_start_idx
+            columns:
+              - column: { name: practitioner_id }
+              - column: { name: starts_at }
+        - createIndex:
+            tableName: appointments
+            indexName: appointments_patient_idx
+            columns:
+              - column: { name: patient_id }
+      rollback:
+        - dropTable: { tableName: appointments }
