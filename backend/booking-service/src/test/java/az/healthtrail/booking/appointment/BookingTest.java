@@ -56,7 +56,8 @@ class BookingTest {
                 .andExpect(jsonPath("$.visitTypeName").value("Cardiology consultation"))
                 .andExpect(jsonPath("$.priceAzn").value(60.0))
                 .andExpect(jsonPath("$.startsAt").value(start.toString()))
-                .andExpect(jsonPath("$.endsAt").value(baku(monday, 11, 30).toString()));
+                .andExpect(jsonPath("$.endsAt").value(baku(monday, 11, 30).toString()))
+                .andExpect(jsonPath("$.createdAt").isNotEmpty());
 
         mvc.perform(get("/api/availability").param("visitTypeId", "vt-has-consult").param("from", monday.toString())
                         .param("days", "1").header("Authorization", patient("pt-book1")))

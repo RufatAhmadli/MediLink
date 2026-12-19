@@ -47,7 +47,7 @@ public class BookingService {
         if (!free) {
             throw new ConflictException("That time is not free. Please pick another one.");
         }
-        Appointment appointment = appointments.save(Appointment.builder()
+        Appointment appointment = appointments.saveAndFlush(Appointment.builder()
                 .patientId(patient.personId()).patientName(patient.name())
                 .practitionerId(schedule.getId()).practitionerName(schedule.getPractitionerName())
                 .organizationId(schedule.getOrganizationId())
