@@ -61,6 +61,12 @@ Project → Settings → Build and Deployment → **Root Directory**: `frontend`
    LIQUIBASE_CONTEXTS=demo   # loads demo consents and access log; use prod to skip them
    ```
 
+   booking-service also needs:
+
+   ```
+   LIQUIBASE_CONTEXTS=demo   # loads the demo doctors' hours, visit types and appointments; use prod to skip them
+   ```
+
    lab-service also needs:
 
    ```
