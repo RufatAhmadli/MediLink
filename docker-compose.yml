@@ -42,7 +42,7 @@ services:
   records-service:
     <<: *service
     build: { context: ./backend, args: { SERVICE: records-service } }
-    environment: { DB_URL: "jdbc:postgresql://postgres:5432/records", PORT: "8080", IDENTITY_URL: "http://identity-service:8080" }
+    environment: { DB_URL: "jdbc:postgresql://postgres:5432/records", PORT: "8080", IDENTITY_URL: "http://identity-service:8080", CONSENT_URL: "http://consent-service:8080" }
 
   consent-service:
     <<: *service

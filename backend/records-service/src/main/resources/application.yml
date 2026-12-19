@@ -20,6 +20,8 @@ spring:
 healthtrail:
   security:
     identity-url: ${IDENTITY_URL:http://localhost:8081}   # access tokens are checked with identity's public key
+  records:
+    consent-url: ${CONSENT_URL:http://localhost:8084}   # doctors' reads are allowed and logged by consent-service
 
 springdoc:
   paths-to-exclude: /internal/**   # not reachable through the gateway, so hidden from Swagger UI

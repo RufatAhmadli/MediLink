@@ -1,4 +1,4 @@
-package az.healthtrail.lab.common;
+package az.healthtrail.shared.web;
 
 import java.net.http.HttpClient;
 import java.time.Duration;

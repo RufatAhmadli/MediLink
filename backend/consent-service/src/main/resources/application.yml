@@ -12,10 +12,17 @@ spring:
       ddl-auto: validate   # Liquibase owns the schema; Hibernate only checks it matches the entities.
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: ${LIQUIBASE_CONTEXTS:demo}   # "demo" also loads demo consents and access log; use "prod" to skip them
+  mvc:
+    problemdetails:
+      enabled: true   # errors are returned as standard ProblemDetail JSON (RFC 9457)
 
 healthtrail:
   security:
     identity-url: ${IDENTITY_URL:http://localhost:8081}   # access tokens are checked with identity's public key
+
+springdoc:
+  paths-to-exclude: /internal/**   # not reachable through the gateway, so hidden from Swagger UI
 
 server:
   port: ${PORT:8084}
