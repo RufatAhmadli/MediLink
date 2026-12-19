@@ -55,6 +55,27 @@ public class Appointment extends BaseEntity {
         status = AppointmentStatus.CANCELLED;
     }
 
+    /** The doctor accepts a requested visit, while it is still ahead. */
+    void approve(Instant now) {
+        requirePending();
+        if (!now.isBefore(startsAt)) {
+            throw new ConflictException("This visit's time has passed; it can only be declined.");
+        }
+        status = AppointmentStatus.BOOKED;
+    }
+
+    /** The doctor turns a requested visit down; its time becomes free again. */
+    void decline() {
+        requirePending();
+        status = AppointmentStatus.DECLINED;
+    }
+
+    private void requirePending() {
+        if (status != AppointmentStatus.PENDING) {
+            throw new ConflictException("Only a pending request can be answered; this visit is " + status + ".");
+        }
+    }
+
     @Override
     protected String idPrefix() {
         return "apt";

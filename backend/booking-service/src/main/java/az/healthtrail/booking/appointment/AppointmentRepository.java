@@ -19,4 +19,13 @@ public interface AppointmentRepository extends JpaRepository<Appointment, String
     List<Appointment> findByPatientIdOrderByStartsAtDesc(String patientId);
 
     Optional<Appointment> findByIdAndPatientId(String id, String patientId);
+
+    Optional<Appointment> findByIdAndPractitionerId(String id, String practitionerId);
+
+    /** The doctor's appointments in these statuses that start in {@code [from, to)}, earliest first. */
+    List<Appointment> findByPractitionerIdAndStatusInAndStartsAtGreaterThanEqualAndStartsAtLessThanOrderByStartsAt(
+            String practitionerId, Collection<AppointmentStatus> statuses, Instant from, Instant to);
+
+    List<Appointment> findByPractitionerIdAndStatusAndStartsAtAfterOrderByStartsAt(
+            String practitionerId, AppointmentStatus status, Instant after);
 }
