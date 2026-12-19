@@ -1,0 +1,146 @@
+# Demo appointments (context "demo"), from the frontend prototype (frontend/src/mock/seed.ts): a few past visits
+# and the upcoming ones, so the doctors' agendas and Dr. Hasanova's requests are not empty. Times are Baku time,
+# relative to the day this changeset runs.
+databaseChangeLog:
+
+  - changeSet:
+      id: 004-demo-appointments
+      author: healthtrail
+      context: demo
+      changes:
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-elshad-01 }
+              - column: { name: patient_id,        value: pt-elshad }
+              - column: { name: patient_name,      value: "Elshad Mammadov" }
+              - column: { name: practitioner_id,   value: pr-aliyev }
+              - column: { name: practitioner_name, value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id,   value: org-aile }
+              - column: { name: visit_type_id,     value: vt-ali-followup }
+              - column: { name: visit_type_name,   value: "Diabetes follow-up" }
+              - column: { name: price_azn,         valueNumeric: 35 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-60 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-60 days 11 hours 20 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: FULFILLED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-60 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-60 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-farid-01 }
+              - column: { name: patient_id,        value: pt-farid }
+              - column: { name: patient_name,      value: "Farid Novruzov" }
+              - column: { name: practitioner_id,   value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: visit_type_id,     value: vt-has-consult }
+              - column: { name: visit_type_name,   value: "Cardiology consultation" }
+              - column: { name: price_azn,         valueNumeric: 60 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-44 days 14 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-44 days 14 hours 30 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: FULFILLED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-44 days 14 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-44 days 14 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-gunay-01 }
+              - column: { name: patient_id,        value: pt-gunay }
+              - column: { name: patient_name,      value: "Gunay Aliyeva" }
+              - column: { name: practitioner_id,   value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: visit_type_id,     value: vt-has-consult }
+              - column: { name: visit_type_name,   value: "Cardiology consultation" }
+              - column: { name: price_azn,         valueNumeric: 60 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-30 days 12 hours 30 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-30 days 13 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: FULFILLED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-30 days 12 hours 30 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-30 days 12 hours 30 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-aysel-01 }
+              - column: { name: patient_id,        value: pt-aysel }
+              - column: { name: patient_name,      value: "Aysel Karimova" }
+              - column: { name: practitioner_id,   value: pr-huseynova }
+              - column: { name: practitioner_name, value: "Dr. Nigar Huseynova" }
+              - column: { name: organization_id,   value: org-sahil }
+              - column: { name: visit_type_id,     value: vt-hus-antenatal }
+              - column: { name: visit_type_name,   value: "Antenatal visit" }
+              - column: { name: price_azn,         valueNumeric: 55 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-22 days 10 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-22 days 10 hours 30 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: FULFILLED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-22 days 10 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '-22 days 10 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-farid-02 }
+              - column: { name: patient_id,        value: pt-farid }
+              - column: { name: patient_name,      value: "Farid Novruzov" }
+              - column: { name: practitioner_id,   value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: visit_type_id,     value: vt-has-consult }
+              - column: { name: visit_type_name,   value: "Cardiology consultation" }
+              - column: { name: price_azn,         valueNumeric: 60 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '0 days 9 hours 30 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '0 days 10 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: BOOKED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '0 days 9 hours 30 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '0 days 9 hours 30 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-gunay-02 }
+              - column: { name: patient_id,        value: pt-gunay }
+              - column: { name: patient_name,      value: "Gunay Aliyeva" }
+              - column: { name: practitioner_id,   value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: visit_type_id,     value: vt-has-consult }
+              - column: { name: visit_type_name,   value: "Cardiology consultation" }
+              - column: { name: price_azn,         valueNumeric: 60 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '2 days 12 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '2 days 12 hours 30 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: BOOKED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '2 days 12 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '2 days 12 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-farid-03 }
+              - column: { name: patient_id,        value: pt-farid }
+              - column: { name: patient_name,      value: "Farid Novruzov" }
+              - column: { name: practitioner_id,   value: pr-hasanova }
+              - column: { name: practitioner_name, value: "Dr. Leyla Hasanova" }
+              - column: { name: organization_id,   value: org-bcc }
+              - column: { name: visit_type_id,     value: vt-has-echo }
+              - column: { name: visit_type_name,   value: "Extended consultation with echocardiography" }
+              - column: { name: price_azn,         valueNumeric: 140 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '3 days 15 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '3 days 16 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: PENDING }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '3 days 15 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '3 days 15 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
+        - insert:
+            tableName: appointments
+            columns:
+              - column: { name: id,                value: apt-demo-elshad-02 }
+              - column: { name: patient_id,        value: pt-elshad }
+              - column: { name: patient_name,      value: "Elshad Mammadov" }
+              - column: { name: practitioner_id,   value: pr-aliyev }
+              - column: { name: practitioner_name, value: "Dr. Rauf Aliyev" }
+              - column: { name: organization_id,   value: org-aile }
+              - column: { name: visit_type_id,     value: vt-ali-followup }
+              - column: { name: visit_type_name,   value: "Diabetes follow-up" }
+              - column: { name: price_azn,         valueNumeric: 35 }
+              - column: { name: starts_at,         valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '6 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: ends_at,           valueComputed: "(date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '6 days 11 hours 20 minutes') AT TIME ZONE 'Asia/Baku'" }
+              - column: { name: status,            value: BOOKED }
+              - column: { name: created_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '6 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku' - INTERVAL '5 days', now())" }
+              - column: { name: updated_at,        valueComputed: "LEAST((date_trunc('day', now() AT TIME ZONE 'Asia/Baku') + INTERVAL '6 days 11 hours 0 minutes') AT TIME ZONE 'Asia/Baku', now())" }
