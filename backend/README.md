@@ -53,7 +53,7 @@ Every service reads its settings from environment variables, with local defaults
 | `LAB_SIGNING_KEY` | lab | Key that signs lab results; generated per start when empty (local only) |
 | `RECORDS_URL` | lab | Where published results are sent (records-service) |
 | `DEMO_LOGIN_ENABLED` | identity | One-click login into `.demo` accounts (default `true`) |
-| `LIQUIBASE_CONTEXTS` | identity, records, consent | `demo` (default) loads demo data, `prod` skips it |
+| `LIQUIBASE_CONTEXTS` | identity, records, consent, booking | `demo` (default) loads demo data, `prod` skips it |
 | `CONSENT_URL` | records | Where doctors' reads are checked and logged (consent-service) |
 
 ## Security in the services
@@ -138,3 +138,22 @@ records-service asks consent-service before every doctor read. Without an active
 `LAB_RESULTS` consent the timeline leaves out visit summaries; if consent-service can't be reached, nothing is shown
 (503). Sharing again with the same doctor replaces the earlier consent. Demo data: Elshad shares with Dr. Aliyev, and
 his consent for Dr. Hasanova has expired, so the demo shows him sharing with her again.
+
+## Booking API
+
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| `GET /api/bookings/visit-types?practitionerId=` | anyone logged in | What a doctor offers: duration, price in AZN, `INSTANT` or `REQUEST` |
+| `GET /api/availability?visitTypeId=&from=&days=` | anyone logged in | Free times, day by day (`days` 1–21, default 7; `from` defaults to today) |
+| `POST /api/bookings` | patient | Book `{visitTypeId, start}`: `INSTANT` visits are `BOOKED`, `REQUEST` visits `PENDING` |
+| `GET /api/bookings` | patient | Their visits, latest first |
+| `POST /api/bookings/{id}/cancel` | patient | Cancel a pending or booked visit before it starts |
+| `GET /api/bookings/agenda?date=` | doctor | Their visits that day (default today), without cancelled or declined ones |
+| `GET /api/bookings/requests` | doctor | Pending requests still ahead |
+| `POST /api/bookings/{id}/approve`, `/decline` | doctor | Answer a pending request; declining frees the time |
+
+Free times are every half hour within the doctor's working hours where the whole visit fits, at least an hour from
+now, minus pending and booked visits. Dates and hours are in the doctor's time zone (Asia/Baku); `start` and the
+slots are UTC instants. Booking locks the doctor's schedule row while it checks, so when two patients pick the same
+time, one gets it and the other gets 409. With the `demo` context, booking loads the five demo doctors' hours, their
+11 visit types and a few past and upcoming visits, dated relative to the day it is loaded.

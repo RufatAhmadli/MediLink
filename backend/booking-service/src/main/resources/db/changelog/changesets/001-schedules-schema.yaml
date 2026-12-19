@@ -1,0 +1,68 @@
+# Doctors' working hours and the kinds of visit patients can book with them.
+databaseChangeLog:
+
+  - changeSet:
+      id: 001-create-practitioner-schedules
+      author: healthtrail
+      comment: >
+        One row per doctor, keyed by their practitioner id. Booking locks this row while it checks for overlapping
+        appointments, so two patients can never take the same time.
+      changes:
+        - createTable:
+            tableName: practitioner_schedules
+            columns:
+              - column: { name: id,                type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: practitioner_name, type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: organization_id,   type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: time_zone,         type: VARCHAR(40),  constraints: { nullable: false } }
+              - column: { name: created_at,        type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,        type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - createTable:
+            tableName: weekly_hours
+            columns:
+              - column: { name: schedule_id, type: VARCHAR(40), constraints: { nullable: false, foreignKeyName: weekly_hours_schedule_fk, references: practitioner_schedules(id), deleteCascade: true } }
+              - column: { name: day_of_week, type: INTEGER,     constraints: { nullable: false } }
+              - column: { name: opens_at,    type: TIME,        constraints: { nullable: false } }
+              - column: { name: closes_at,   type: TIME,        constraints: { nullable: false } }
+        - addPrimaryKey:
+            tableName: weekly_hours
+            columnNames: schedule_id, day_of_week, opens_at
+            constraintName: weekly_hours_pk
+        - sql:
+            sql: >
+              ALTER TABLE weekly_hours
+                ADD CONSTRAINT weekly_hours_day_check CHECK (day_of_week BETWEEN 1 AND 7),
+                ADD CONSTRAINT weekly_hours_period_check CHECK (closes_at > opens_at)
+      rollback:
+        - dropTable: { tableName: weekly_hours }
+        - dropTable: { tableName: practitioner_schedules }
+
+  - changeSet:
+      id: 001-create-visit-types
+      author: healthtrail
+      changes:
+        - createTable:
+            tableName: visit_types
+            columns:
+              - column: { name: id,               type: VARCHAR(40),  constraints: { primaryKey: true } }
+              - column: { name: practitioner_id,  type: VARCHAR(40),  constraints: { nullable: false, foreignKeyName: visit_types_schedule_fk, references: practitioner_schedules(id) } }
+              - column: { name: name,             type: VARCHAR(200), constraints: { nullable: false } }
+              - column: { name: duration_minutes, type: INTEGER,      constraints: { nullable: false } }
+              - column: { name: price_azn,        type: "NUMERIC(8,2)", constraints: { nullable: false } }
+              - column: { name: booking_mode,     type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: active,           type: BOOLEAN,      constraints: { nullable: false }, defaultValueBoolean: true }
+              - column: { name: created_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_at,       type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+        - sql:
+            sql: >
+              ALTER TABLE visit_types
+                ADD CONSTRAINT visit_types_mode_check CHECK (booking_mode IN ('INSTANT', 'REQUEST')),
+                ADD CONSTRAINT visit_types_duration_check CHECK (duration_minutes BETWEEN 5 AND 480),
+                ADD CONSTRAINT visit_types_price_check CHECK (price_azn >= 0)
+        - createIndex:
+            tableName: visit_types
+            indexName: visit_types_practitioner_idx
+            columns:
+              - column: { name: practitioner_id }
+      rollback:
+        - dropTable: { tableName: visit_types }
