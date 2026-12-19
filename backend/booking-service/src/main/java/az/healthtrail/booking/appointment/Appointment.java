@@ -1,6 +1,7 @@
 package az.healthtrail.booking.appointment;
 
 import az.healthtrail.shared.domain.BaseEntity;
+import az.healthtrail.shared.web.ConflictException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -42,6 +43,17 @@ public class Appointment extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     private AppointmentStatus status;
+
+    /** The patient can cancel a pending or booked visit until it starts. */
+    void cancel(Instant now) {
+        if (!AppointmentStatus.HOLDING_TIME.contains(status)) {
+            throw new ConflictException("Only a pending or booked visit can be cancelled; this one is " + status + ".");
+        }
+        if (!now.isBefore(startsAt)) {
+            throw new ConflictException("This visit has already started.");
+        }
+        status = AppointmentStatus.CANCELLED;
+    }
 
     @Override
     protected String idPrefix() {

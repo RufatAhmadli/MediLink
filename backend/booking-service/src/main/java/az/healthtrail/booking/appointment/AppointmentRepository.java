@@ -3,6 +3,7 @@ package az.healthtrail.booking.appointment;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -14,4 +15,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, String
             where a.practitionerId = :practitionerId and a.status in :statuses and a.startsAt < :to and a.endsAt > :from
             order by a.startsAt""")
     List<Appointment> overlapping(String practitionerId, Collection<AppointmentStatus> statuses, Instant from, Instant to);
+
+    List<Appointment> findByPatientIdOrderByStartsAtDesc(String patientId);
+
+    Optional<Appointment> findByIdAndPatientId(String id, String patientId);
 }
