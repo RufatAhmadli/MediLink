@@ -1,9 +1,11 @@
-import { addDays, addMinutes, endOfDay, format, isBefore, parseISO, set, startOfDay } from 'date-fns'
+import { addDays, addMinutes, differenceInHours, endOfDay, format, isBefore, parseISO, set, startOfDay } from 'date-fns'
 import { catalogTest, newId } from '../lib/clinical'
 import { CATALOG } from '../mock/catalog'
 import type { Database } from '../mock/seed'
 import { db, mutate } from '../store/db'
 import type { Appointment, BookingMode, CatalogTest, ConsentScope, OpeningHours, Organization, Practitioner, Slot, VisitType } from '../types'
+import { withBackend } from './api'
+import { shareWithDoctor } from './consent'
 import { delay, findOrg, findPractitioner, findVisitType } from './shared'
 
 // ---------------------------------------------------------------- search
@@ -234,6 +236,14 @@ export async function bookDoctorVisit(input: BookDoctorInput): Promise<{ appoint
     createdAt: new Date().toISOString(),
   }
   const now = new Date().toISOString()
+  const shareEnds = endOfDay(addDays(new Date(appointment.start), 7))
+  if (input.shareScope) {
+    // The share goes to consent-service, before the booking is saved, so a refused share books nothing.
+    // The visit itself is still kept in the demo data until booking-service is connected.
+    const days = Math.min(365, Math.max(1, Math.ceil(differenceInHours(shareEnds, new Date()) / 24)))
+    const scope = input.shareScope
+    await withBackend(() => shareWithDoctor(practitioner.id, scope, days), async () => {})
+  }
   mutate((cur) => ({
     appointments: [
       ...cur.appointments.map((a) => (a.id === old?.id ? { ...a, status: 'cancelled' as const } : a)),
@@ -251,7 +261,7 @@ export async function bookDoctorVisit(input: BookDoctorInput): Promise<{ appoint
             granteeId: practitioner.id,
             scope: input.shareScope,
             start: now,
-            end: endOfDay(addDays(new Date(appointment.start), 7)).toISOString(),
+            end: shareEnds.toISOString(),
             status: 'active',
             source: 'booking',
             appointmentId: appointment.id,

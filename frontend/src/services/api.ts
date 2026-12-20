@@ -34,6 +34,14 @@ export async function withFallback<T>(real: () => Promise<T>, mock: () => Promis
   }
 }
 
+/**
+ * For screens that need a signed-in user: a session from the backend uses it (falling back if it goes away),
+ * a demo-data session, which has no token, stays on the demo data.
+ */
+export function withBackend<T>(real: () => Promise<T>, mock: () => Promise<T>): Promise<T> {
+  return useAuth.getState().accessToken ? withFallback(real, mock) : mock()
+}
+
 interface Options {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
