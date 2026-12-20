@@ -1,6 +1,7 @@
 import { addMinutes } from 'date-fns'
 import { newId } from '../lib/clinical'
 import { db, mutate } from '../store/db'
+import { api, withBackend } from './api'
 import type { Consent, ConsentScope, ExpiryOption, ShareToken } from '../types'
 import {
   auditView,
@@ -20,7 +21,84 @@ export interface AccessOverview {
   log: AuditView[]
 }
 
-export async function getAccessOverview(patientId: string): Promise<AccessOverview> {
+// Shares, revoking and the access log live in consent-service. Access requests from doctors and
+// QR codes are not in consent-service yet, so they still use the in-browser demo data.
+
+/** As consent-service sends a consent. */
+interface ConsentDto {
+  id: string
+  patientId: string
+  doctorId: string
+  scope: 'ALL' | 'LAB_RESULTS'
+  status: 'ACTIVE' | 'EXPIRED' | 'REVOKED'
+  startsAt: string
+  endsAt: string | null
+  revokedAt: string | null
+}
+
+/** As consent-service sends a line of the access log. */
+interface AccessEventDto {
+  id: string
+  doctorId: string
+  organizationId: string
+  action: 'VIEWED_TIMELINE' | 'VIEWED_TREND'
+  recordedAt: string
+}
+
+export const toScopeDto = (scope: ConsentScope): ConsentDto['scope'] => (scope === 'labs' ? 'LAB_RESULTS' : 'ALL')
+
+/** In the frontend's shape. Doctor and patient details come from the directory the demo data shares. */
+function fromConsentDto(dto: ConsentDto): Consent {
+  return {
+    id: dto.id,
+    patientId: dto.patientId,
+    granteeId: dto.doctorId,
+    scope: dto.scope === 'LAB_RESULTS' ? 'labs' : 'all',
+    start: dto.startsAt,
+    end: dto.revokedAt ?? dto.endsAt,
+    status: dto.status === 'REVOKED' ? 'revoked' : 'active',
+    source: 'manual',
+    createdAt: dto.startsAt,
+  }
+}
+
+const views = <T, V>(items: T[], toView: (item: T) => V): V[] =>
+  items.flatMap((item) => {
+    try {
+      return [toView(item)]
+    } catch {
+      return [] // a doctor the directory does not know
+    }
+  })
+
+export function getAccessOverview(patientId: string): Promise<AccessOverview> {
+  return withBackend(
+    async () => {
+      const [consents, events] = await Promise.all([api<ConsentDto[]>('/api/consents'), api<AccessEventDto[]>('/api/access-log')])
+      const d = db()
+      const mine = views(consents.map(fromConsentDto), (c) => consentView(d, c)).sort(byDateDesc((c) => c.createdAt))
+      const log = views(events, (e) =>
+        auditView(d, {
+          id: e.id,
+          patientId,
+          actorId: e.doctorId,
+          organizationId: e.organizationId,
+          action: e.action === 'VIEWED_TREND' ? 'viewed lab results' : 'viewed record',
+          recorded: e.recordedAt,
+        }),
+      )
+      return {
+        active: mine.filter((c) => c.state === 'active'),
+        pending: (await demoOverview(patientId)).pending,
+        history: mine.filter((c) => c.state === 'expired' || c.state === 'revoked'),
+        log,
+      }
+    },
+    () => demoOverview(patientId),
+  )
+}
+
+async function demoOverview(patientId: string): Promise<AccessOverview> {
   await delay()
   const d = db()
   const mine = d.consents
@@ -38,12 +116,25 @@ export async function getAccessOverview(patientId: string): Promise<AccessOvervi
   }
 }
 
-export async function revokeConsent(consentId: string): Promise<void> {
-  await delay(200)
-  const now = new Date().toISOString()
-  mutate((d) => ({
-    consents: d.consents.map((c) => (c.id === consentId ? { ...c, status: 'revoked' as const, end: now } : c)),
-  }))
+/** A patient shares their record with a doctor. {@code days}: how long from now; null until revoked. */
+export async function shareWithDoctor(doctorId: string, scope: ConsentScope, days: number | null): Promise<void> {
+  await api<ConsentDto>('/api/consents', { method: 'POST', body: { doctorId, scope: toScopeDto(scope), days } })
+}
+
+export function revokeConsent(consentId: string): Promise<void> {
+  return withBackend(
+    async () => {
+      await api<ConsentDto>(`/api/consents/${encodeURIComponent(consentId)}`, { method: 'DELETE' })
+      mutate(() => ({})) // nothing changed in the demo data, but the screens reload what they show
+    },
+    async () => {
+      await delay(200)
+      const now = new Date().toISOString()
+      mutate((d) => ({
+        consents: d.consents.map((c) => (c.id === consentId ? { ...c, status: 'revoked' as const, end: now } : c)),
+      }))
+    },
+  )
 }
 
 export async function answerAccessRequest(consentId: string, approve: boolean): Promise<void> {
