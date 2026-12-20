@@ -4,7 +4,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/Logo'
 import { Avatar } from '../components/ui'
 import { t } from '../i18n/strings'
-import { useAuth } from '../store/auth'
+import { logOut } from '../services/auth'
 import { resetDemoData } from '../store/db'
 import { toast } from '../store/toast'
 
@@ -17,11 +17,10 @@ export interface NavItem {
 
 /** Desktop shell for doctors and lab staff: dark left sidebar, wide content area. */
 export function DashboardLayout({ items, name, subtitle }: { items: NavItem[]; name: string; subtitle: string }) {
-  const logout = useAuth((s) => s.logout)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const doLogout = () => {
-    logout()
+    void logOut()
     navigate('/login')
   }
 

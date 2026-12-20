@@ -7,8 +7,7 @@ import { Avatar, Button } from '../../components/ui'
 import { t } from '../../i18n/strings'
 import { homeFor } from '../../layouts/RequireRole'
 import { useQuery } from '../../lib/useQuery'
-import { getDemoAccounts, logIn } from '../../services/auth'
-import { useAuth } from '../../store/auth'
+import { demoLogIn, getDemoAccounts, logIn } from '../../services/auth'
 import { resetDemoData } from '../../store/db'
 import { toast } from '../../store/toast'
 import type { Role, User } from '../../types'
@@ -40,7 +39,6 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
-  const setUser = useAuth((s) => s.setUser)
   const navigate = useNavigate()
   const { data: accounts } = useQuery(getDemoAccounts, [])
 
@@ -50,8 +48,8 @@ export function Login() {
     selectFeature(firstFeatureOf(r))
   }
 
+  // The service has already saved the session; this greets the user and opens their home.
   const finish = (user: User, path?: string) => {
-    setUser(user)
     toast(`Welcome, ${user.displayName}`)
     const from = state?.from?.startsWith(`/${user.role}`) ? state.from : homeFor(user.role)
     navigate(path ?? from, { replace: true })
@@ -60,13 +58,22 @@ export function Login() {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setBusy('form')
-    finish(await logIn(role, email))
+    try {
+      finish(await logIn(role, email, password))
+    } catch (err) {
+      toast((err as Error).message)
+      setBusy(null)
+    }
   }
 
-  const demo = (u: User, path?: string, key = u.id) => {
+  const demo = async (u: User, path?: string, key = u.id) => {
     setBusy(key)
-    // Short pause so the click feels acknowledged.
-    setTimeout(() => finish(u, path), 350)
+    try {
+      finish(await demoLogIn(u.id), path)
+    } catch (err) {
+      toast((err as Error).message)
+      setBusy(null)
+    }
   }
 
   const tryFeature = (userId: string, path: string) => {

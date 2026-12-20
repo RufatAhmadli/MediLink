@@ -6,13 +6,13 @@ import { ageFrom } from '../../lib/clinical'
 import { fmtDate } from '../../lib/format'
 import { useQuery } from '../../lib/useQuery'
 import { getPatient } from '../../services/patient'
-import { useAuth, useCurrentUser } from '../../store/auth'
+import { logOut } from '../../services/auth'
+import { useCurrentUser } from '../../store/auth'
 import { resetDemoData } from '../../store/db'
 import { toast } from '../../store/toast'
 
 export function Profile() {
   const user = useCurrentUser()
-  const logout = useAuth((s) => s.logout)
   const navigate = useNavigate()
   const { data: p } = useQuery(() => getPatient(user.refId), [user.refId])
   if (!p) return <Loading />
@@ -63,7 +63,7 @@ export function Profile() {
           block
           variant="secondary"
           onClick={() => {
-            logout()
+            void logOut()
             navigate('/login')
           }}
         >

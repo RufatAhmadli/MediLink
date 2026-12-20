@@ -5,7 +5,6 @@ import { Logo } from '../../components/Logo'
 import { Button, Field, Input, Select } from '../../components/ui'
 import { t } from '../../i18n/strings'
 import { requestSmsCode, verifySmsCode, type SignUpDraft } from '../../services/auth'
-import { useAuth } from '../../store/auth'
 import { toast } from '../../store/toast'
 
 function AuthShell({ children }: { children: ReactNode }) {
@@ -29,7 +28,7 @@ export function SignUp() {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
-    await requestSmsCode(draft.phone)
+    await requestSmsCode(draft.phone, password)
     navigate('/signup/verify', { state: draft })
   }
 
@@ -59,7 +58,7 @@ export function SignUp() {
           <Input required type="email" value={draft.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" />
         </Field>
         <Field label={t.auth.createPassword}>
-          <Input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+          <Input required type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
         </Field>
         <Button type="submit" block size="lg" loading={busy}>
           {t.auth.sendCode}
@@ -80,7 +79,6 @@ export function VerifySms() {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const setUser = useAuth((s) => s.setUser)
   const navigate = useNavigate()
   if (!draft) return <Navigate to="/signup" replace />
 
@@ -89,7 +87,6 @@ export function VerifySms() {
     setBusy(true)
     try {
       const user = await verifySmsCode(draft, code)
-      setUser(user)
       toast(t.auth.welcome(user.displayName))
       navigate('/patient', { replace: true })
     } catch (err) {
